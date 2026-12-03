@@ -2,28 +2,28 @@
   "entrypoints": {
     "js/main": {
       "js": [
-        "/pocket-grimoire/build/runtime.a5602ab1.js",
+        "/pocket-grimoire/build/runtime.6bdf3507.js",
         "/pocket-grimoire/build/183.b9932a9c.js",
-        "/pocket-grimoire/build/js/main.45f3ad50.js"
+        "/pocket-grimoire/build/js/main.f061bec0.js"
       ]
     },
     "js/sheet": {
       "js": [
-        "/pocket-grimoire/build/runtime.a5602ab1.js",
+        "/pocket-grimoire/build/runtime.6bdf3507.js",
         "/pocket-grimoire/build/120.eaf362f0.js",
         "/pocket-grimoire/build/183.b9932a9c.js",
-        "/pocket-grimoire/build/js/sheet.8f1dffeb.js"
+        "/pocket-grimoire/build/js/sheet.ced39853.js"
       ]
     },
     "js/dialog": {
       "js": [
-        "/pocket-grimoire/build/runtime.a5602ab1.js",
+        "/pocket-grimoire/build/runtime.6bdf3507.js",
         "/pocket-grimoire/build/js/dialog.6ab8707a.js"
       ]
     },
     "css/main": {
       "js": [
-        "/pocket-grimoire/build/runtime.a5602ab1.js"
+        "/pocket-grimoire/build/runtime.6bdf3507.js"
       ],
       "css": [
         "/pocket-grimoire/build/css/main.a84c3d02.css"
@@ -31,15 +31,15 @@
     },
     "css/sheet": {
       "js": [
-        "/pocket-grimoire/build/runtime.a5602ab1.js"
+        "/pocket-grimoire/build/runtime.6bdf3507.js"
       ],
       "css": [
-        "/pocket-grimoire/build/css/sheet.e96e2828.css"
+        "/pocket-grimoire/build/css/sheet.8c36b45e.css"
       ]
     },
     "css/dialog": {
       "js": [
-        "/pocket-grimoire/build/runtime.a5602ab1.js"
+        "/pocket-grimoire/build/runtime.6bdf3507.js"
       ],
       "css": [
         "/pocket-grimoire/build/css/dialog.7acd80a3.css"
@@ -47,14 +47,14 @@
     }
   },
   "integrity": {
-    "/pocket-grimoire/build/runtime.a5602ab1.js": "sha384-d9X07Ms9NM4wg68cjn+a7Tq2YgmJOMSNS6S2HwRKI7EwFgiB9PG0/w9BukCmT3KU",
+    "/pocket-grimoire/build/runtime.6bdf3507.js": "sha384-Njz4UVUiIbBAXZYX5A9umRZJSTHDwJlniwi2On3mbr456376bAY9Vb8jnTY18Pmf",
     "/pocket-grimoire/build/183.b9932a9c.js": "sha384-zUB8RikuKWqQ84O2j0ysZJ9Yaacf5CwTxdLlqUG2Sgp89guMLAYHLBjymfXnmtSg",
-    "/pocket-grimoire/build/js/main.45f3ad50.js": "sha384-4euqbJ0d/+XU/tcE3C5y7I/kyqeGHK0uZXMoTL1viC7evuNw1q3GOcFwycMBepO+",
+    "/pocket-grimoire/build/js/main.f061bec0.js": "sha384-rdhzv6ACrbKW6YdBayXxIvpaOb45uiu1q8oykEN76qdHeeNeV9BYKCp+qbZVcVTy",
     "/pocket-grimoire/build/120.eaf362f0.js": "sha384-M81qz06UsWtoPsT4LLHvK+ocOFQ+T8peQT7A6Dt/WKojKbtrpeIVbbVQwZy+8nC8",
-    "/pocket-grimoire/build/js/sheet.8f1dffeb.js": "sha384-8NW8zqzCytIFnYObJXKJVKsTB9YuWLqvh1WrTpk+pqLubUEjAEc7Mq3xPj4fFbsW",
+    "/pocket-grimoire/build/js/sheet.ced39853.js": "sha384-kGKcclhqvuaHSHerroGgazXdNE8mdURI8krP10NhOOAJh76Uq5q422C/sVUwsBn1",
     "/pocket-grimoire/build/js/dialog.6ab8707a.js": "sha384-hzLraqI7tLGK6dsjy+ccm5r0HHTmBqxzpsHPr8LQyoQ2wmfJO/U80jUNyMduxFKq",
     "/pocket-grimoire/build/css/main.a84c3d02.css": "sha384-WiPviSW62lj1Wu8lsCsd/y+YV5pgcIex/xkqcqHFTijD0SjGs/g4N5ung8T0jZNZ",
-    "/pocket-grimoire/build/css/sheet.e96e2828.css": "sha384-zlBITgtg+p7M2eAklSnGJoGww7XMMGZ1f8O0Ps4MgWfaZBoI3ldVCXhWzVvaw/pI",
+    "/pocket-grimoire/build/css/sheet.8c36b45e.css": "sha384-xhkiVHroZw4N33mdAaWO9n2keaam9u7e1wi4OtSg27b10fmGWWTORjC7adlu0cGe",
     "/pocket-grimoire/build/css/dialog.7acd80a3.css": "sha384-7cYmIl3eD3kjHUgsJgufYIVEwf1bt83gsHptVH7L8KELxE3B7Y0SsILNP3zfwLGh"
   }
 }
