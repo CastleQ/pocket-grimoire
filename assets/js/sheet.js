@@ -90,6 +90,7 @@ const TEAM_ORDER = [
 function infoStepToRow(info, order) {
 
     return {
+        id: info.id,
         name: info.name,
         text: info.reminder,
         kind: "info",
@@ -243,24 +244,6 @@ function renderReminderText(text) {
     appendReminderText(paragraph, text);
 
     return paragraph;
-
-}
-
-/**
- * 황혼·새벽 자리에 넣을 그림을 만든다. 앱에 해당 아이콘 파일이 없어 직접 그린다.
- *
- * @param  {String} kind
- *         "dusk" 또는 "dawn".
- * @return {Element}
- *         그림 요소.
- */
-function bookendIcon(kind) {
-
-    const wrapper = element("span", `sheet-bookend sheet-bookend--${kind}`);
-
-    wrapper.append(element("span", "sheet-bookend__shape"));
-
-    return wrapper;
 
 }
 
@@ -624,13 +607,16 @@ function nightIcon(row, className) {
 
     const icon = element("div", className);
 
-    if (row.kind === "dusk" || row.kind === "dawn") {
+    const nightKey = row.kind === "info" ? row.id : row.kind;
 
-        icon.append(bookendIcon(row.kind));
+    if (row.kind === "dusk" || row.kind === "dawn" || row.kind === "info") {
 
-    } else if (row.kind === "info") {
+        const image = document.createElement("img");
 
-        icon.append(element("span", "sheet-bookend sheet-bookend--info", (row.name || "").charAt(0)));
+        image.src = __webpack_public_path__ + `img/night/${nightKey}.webp`;
+        image.className = "sheet-night-image";
+        image.alt = "";
+        icon.append(image);
 
     } else if (row.image) {
 

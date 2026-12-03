@@ -79,7 +79,7 @@ function addNightInfoSteps(characters, meta) {
             id: info.id,
             name: info.name,
             team: info.team,
-            image: __webpack_public_path__ + `img/icons/${info.team}.webp`,
+            image: __webpack_public_path__ + `img/night/${info.id}.webp`,
             firstNight: pickInfoOrder(info, declaredOrders, officialOrders),
             firstNightReminder: info.reminder,
             otherNight: 0,

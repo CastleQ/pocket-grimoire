@@ -337,44 +337,10 @@ $sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", 
     display: block;
 }
 
-.sheet-bookend {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 50%;
-}
-
-.sheet-bookend--dusk {
-    background: #22304f;
-}
-
-.sheet-bookend--dawn {
-    background: #f0a92a;
-}
-
-.sheet-bookend--info {
-    border: 2px solid #9a9a9a;
-    color: #6a6a6a;
-    font-size: 0.8em;
-    font-weight: 700;
-}
-
-.sheet-bookend__shape {
-    display: block;
-    width: 1.1rem;
-    height: 1.1rem;
-    border-radius: 50%;
-}
-
-.sheet-bookend--dusk .sheet-bookend__shape {
-    background: #f3f0e4;
-    box-shadow: 0.32rem -0.16rem 0 0 #22304f inset;
-}
-
-.sheet-bookend--dawn .sheet-bookend__shape {
-    background: #fff6dd;
+.sheet-role__icon .sheet-night-image,
+.sheet-summary__icon .sheet-night-image {
+    width: 85%;
+    margin: 0 auto;
 }
 
 // ── 인쇄 ────────────────────────────────────────────────────────
@@ -510,15 +476,6 @@ $sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", 
         display: block;
     }
 
-    .sheet-bookend {
-        width: calc(1.5rem * var(--sheet-font));
-        height: calc(1.5rem * var(--sheet-font));
-    }
-
-    .sheet-bookend__shape {
-        width: calc(0.75rem * var(--sheet-font));
-        height: calc(0.75rem * var(--sheet-font));
-    }
 }
 
 .sheet-summary__title {
