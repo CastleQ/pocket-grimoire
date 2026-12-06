@@ -34,3 +34,50 @@
         display: none !important;
     }
 }
+
+// 빈 접시를 누르면 접시 둘레에 부채꼴로 펼쳐지는 메뉴(processes/plate-menu.js).
+// 바탕(.plate-menu)은 투명한 전체 화면 막 — 빈 곳을 누르면 닫힌다.
+.plate-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+}
+
+.plate-menu__item {
+    position: fixed;
+    transform: translate(-50%, -50%);
+    padding: 0.4em 0.7em;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 999px;
+    background-color: rgb(30 24 32 / 90%); // 살짝 비치는(투명도 10%) 바탕
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 0.15em 0.5em rgb(0 0 0 / 45%);
+    cursor: pointer;
+    animation: plate-menu-open 0.22s ease-out both;
+    animation-delay: var(--delay, 0ms);
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+// 접시 가운데에서 출발해 제자리로 — 순서대로 조금씩 늦게 나와 부채를 펴는 느낌.
+@keyframes plate-menu-open {
+    from {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--from-x, 0px)), calc(-50% + var(--from-y, 0px))) scale(0.4);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
