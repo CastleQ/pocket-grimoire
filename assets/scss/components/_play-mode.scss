@@ -35,7 +35,7 @@
     }
 }
 
-// 빈 접시를 누르면 접시 둘레에 부채꼴로 펼쳐지는 메뉴(processes/plate-menu.js).
+// 빈 접시를 누르면 접시 옆에 뜨는 말상자 메뉴(processes/plate-menu.js).
 // 바탕(.plate-menu)은 투명한 전체 화면 막 — 빈 곳을 누르면 닫힌다.
 .plate-menu {
     position: fixed;
@@ -43,41 +43,66 @@
     z-index: 1000;
 }
 
-.plate-menu__item {
+.plate-menu__box {
     position: fixed;
-    transform: translate(-50%, -50%);
-    padding: 0.4em 0.7em;
-    border: 1px solid rgb(255 255 255 / 35%);
-    border-radius: 999px;
+    display: flex;
+    flex-direction: column;
+    min-width: 7.5em;
+    padding: 0.3em;
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 0.8em;
     background-color: rgb(30 24 32 / 90%); // 살짝 비치는(투명도 10%) 바탕
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: bold;
-    white-space: nowrap;
-    box-shadow: 0 0.15em 0.5em rgb(0 0 0 / 45%);
-    cursor: pointer;
-    animation: plate-menu-open 0.22s ease-out both;
-    animation-delay: var(--delay, 0ms);
+    box-shadow: 0 0.3em 1em rgb(0 0 0 / 50%);
+    animation: plate-menu-swing 0.32s cubic-bezier(0.2, 0.8, 0.3, 1.1) both;
 
-    &:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
-    }
+    // 접시에 붙는 꼭지점 = 회전 축, 그 모서리만 각지게(말풍선 꼬리 자리)
+    &[data-corner="top-left"] { transform-origin: top left; border-top-left-radius: 0; }
+    &[data-corner="top-right"] { transform-origin: top right; border-top-right-radius: 0; }
+    &[data-corner="bottom-left"] { transform-origin: bottom left; border-bottom-left-radius: 0; }
+    &[data-corner="bottom-right"] { transform-origin: bottom right; border-bottom-right-radius: 0; }
 
     @media (prefers-reduced-motion: reduce) {
         animation: none;
     }
 }
 
-// 접시 가운데에서 출발해 제자리로 — 순서대로 조금씩 늦게 나와 부채를 펴는 느낌.
-@keyframes plate-menu-open {
+// 꼭지점을 축으로 90° 돌아 들어오며 커진다 — 반원을 그리며 펼쳐지는 느낌.
+@keyframes plate-menu-swing {
     from {
         opacity: 0;
-        transform: translate(calc(-50% + var(--from-x, 0px)), calc(-50% + var(--from-y, 0px))) scale(0.4);
+        transform: rotate(var(--swing, -90deg)) scale(0.5);
     }
 
     to {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
+        transform: rotate(0) scale(1);
+    }
+}
+
+.plate-menu__item {
+    padding: 0.55em 0.9em;
+    border: 0;
+    border-radius: 0.5em;
+    background: none;
+    color: #fff;
+    font-size: 0.9rem;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+
+    & + & {
+        border-top: 1px solid rgb(255 255 255 / 12%);
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+
+    &:hover,
+    &:focus-visible {
+        background-color: rgb(255 255 255 / 12%);
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
     }
 }
