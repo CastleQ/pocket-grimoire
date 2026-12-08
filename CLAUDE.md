@@ -254,7 +254,7 @@ DB 재구축 후 캐릭터 / 진크스 / 시나리오 수를 반드시 확인한
 - **웨일 "모바일 창"**: 넓은 PC 폭(~1300px)으로 열었다가 곧 폰 폭으로 줄인다 → 처음 폭으로 잰 배치가 틀어짐(재현: Playwright 1300px로 열고 `setViewportSize(360)`). 또 프로그램이 대신 버튼을 눌러 연 `window.open` 새 창은 CSS·JS 없이 깨짐 → 새 탭은 진짜 `<a target="_blank">` 링크로.
 - **참가자용 마도서 로컬 확인:** 이야기꾼 쪽에서 `#export-make` → `route`로 `save_shared_sheet`는 가짜 번호, `get_shared_sheet`는 저장 요청 본문을 그대로 돌려줌 → 결과 링크(`#export-result input`)를 같은 context 새 페이지로 열면 저장 칸 분리까지 확인된다.
 - **`.button` 스타일은 다른 구성 요소 scss보다 나중에 불러와진다** → 같은 무게 선택자(`.foo`)로는 padding·font-size가 덮어써진다. 부모 선택자를 붙여(`.tally .tally__start`) 무게를 올린다. `.button`의 입체 테두리도 `box-shadow`라 그림자 효과를 줄 때 함께 적는다.
-- **GitHub MCP 도구는 없어졌다** → Actions 결과·재실행은 `gh api repos/CastleQ/pocket-grimoire/actions/runs?per_page=1` / `-X POST …/actions/runs/<id>/rerun`. 클로드 브라우저도 클라우드 세션엔 없음 → 애니메이션은 Playwright `recordVideo` + `ffmpeg` mp4로 보여 준다.
+- **GitHub MCP 도구는 없어졌다** → Actions 결과·재실행은 `gh api repos/CastleQ/pocket-grimoire/actions/runs?per_page=1` / `-X POST …/actions/runs/<id>/rerun`(**실행 전체** 재실행. `rerun-failed-jobs`로 배포 단계만 돌리면 `Multiple artifacts named "github-pages"`로 또 실패한다, 2026-12-08). 클로드 브라우저도 클라우드 세션엔 없음 → 애니메이션은 Playwright `recordVideo` + `ffmpeg` mp4로 보여 준다.
 - **캐릭터 교체는 토큰을 판 목록 끝으로 옮긴다**(옛 토큰 삭제 + 새로 추가) → 시험에서 "n번째 접시"로 다시 누르지 말고 캐릭터 이름으로 찾는다.
 - **`git revert HEAD` 주의:** `deploy.sh` 뒤 HEAD는 배포 커밋(docs)이다. 코드만 되돌릴 때는 `git checkout <커밋>~1 -- 파일`.
 - **`git push`가 설명 없이 실패하면 Git LFS 훅을 의심한다.** 이 프로젝트는 LFS를 전혀 쓰지 않는데 훅만 잔재로 남아 푸시를 막은 적이 있다. 증상은 `error: failed to push some refs`뿐이고 전송 기록이 아예 없다.
