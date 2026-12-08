@@ -15,17 +15,12 @@ const tokenObserver = Observer.create("token");
 
 const EDGE = 8; // 화면 가장자리 여유(px)
 
-// [보이는 글자, 누를 버튼, 쓸 수 있는지]
+// [보이는 글자, 누를 버튼] — CastleQ가 정한 순서(2026-12-08)
 const ITEMS = [
-    ["자세히 보기", "#character-show-token"],
-    ["사망 표시", "#character-shroud-toggle"],
-    ["회전", "#character-rotate"],
+    ["캐릭터 변경", "#character-replace"],
+    ["사망표시", "#character-shroud-toggle"],
     ["선/악 변경", "#character-image-toggle"],
-    ["알림", "#character-reminder"],
-    ["교체", "#character-replace"],
-    ["유령 투표", "#character-ghost-vote", (character) => character.getIsDead() && character.getHasGhostVote()],
-    ["이름", "#character-name"],
-    ["제거", "#character-remove"]
+    ["이름 변경", "#character-name"]
 ];
 
 let current = null;
@@ -75,7 +70,7 @@ tokenObserver.on("plate-menu", ({ detail }) => {
 
     close();
 
-    const { element, character } = detail;
+    const { element } = detail;
     const plate = element.getBoundingClientRect();
     const board = lookupOne(".js--pad").getBoundingClientRect();
     const cx = plate.left + plate.width / 2;
@@ -98,7 +93,7 @@ tokenObserver.on("plate-menu", ({ detail }) => {
     box.className = "plate-menu__box";
     box.setAttribute("role", "menu");
 
-    ITEMS.forEach(([label, selector, usable]) => {
+    ITEMS.forEach(([label, selector]) => {
 
         const button = document.createElement("button");
 
@@ -106,7 +101,6 @@ tokenObserver.on("plate-menu", ({ detail }) => {
         button.className = "plate-menu__item";
         button.setAttribute("role", "menuitem");
         button.textContent = label;
-        button.disabled = Boolean(usable) && !usable(character);
         button.addEventListener("click", () => {
             close();
             runItem(selector);
