@@ -47,9 +47,9 @@
     position: fixed;
     display: flex;
     flex-direction: column;
-    padding: 0.15em;
+    padding: 0.1em;
     border: 1px solid rgb(255 255 255 / 30%);
-    border-radius: 0.6em;
+    border-radius: 0.45em;
     background-color: rgb(30 24 32 / 90%); // 살짝 비치는(투명도 10%) 바탕
     box-shadow: 0 0.3em 1em rgb(0 0 0 / 50%);
     animation: plate-menu-swing 0.32s cubic-bezier(0.2, 0.8, 0.3, 1.1) both;
@@ -79,13 +79,15 @@
 }
 
 .plate-menu__item {
-    padding: 0.3em 0.6em;
+    display: block;
+    padding: 0.3em 0.55em;
     border: 0;
-    border-radius: 0.4em;
+    border-radius: 0.35em;
     background: none;
     color: #fff;
-    font-size: 0.8rem;
-    line-height: 1.25;
+    font-size: 0.56rem; // 0.8rem 에서 30% 줄임(CastleQ 2026-12-08)
+    line-height: 1.2;
+    text-decoration: none;
     text-align: left;
     white-space: nowrap;
     cursor: pointer;

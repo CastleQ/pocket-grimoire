@@ -1,4 +1,4 @@
-// 참가자용 마도서: 빈 접시(또는 그 이름)를 누르면 접시 옆에 뜨는 말상자 메뉴.
+// 참가자용 마도서: 참가자 접시(또는 그 이름)를 누르면 접시 옆에 뜨는 말상자 메뉴.
 //
 // - 말상자는 접시에서 마도서 판 가운데 쪽(오른쪽 아래·왼쪽 아래·오른쪽 위·왼쪽 위 중 하나)에 놓인다.
 //   접시에 가장 가까운 모서리(꼭지점)가 붙는 자리이고, 그 모서리만 각지게 해 말풍선처럼 보인다.
@@ -15,13 +15,65 @@ const tokenObserver = Observer.create("token");
 
 const EDGE = 8; // 화면 가장자리 여유(px)
 
-// [보이는 글자, 누를 버튼] — CastleQ가 정한 순서(2026-12-08)
-const ITEMS = [
-    ["캐릭터 변경", "#character-replace"],
-    ["사망표시", "#character-shroud-toggle"],
-    ["선/악 변경", "#character-image-toggle"],
-    ["이름 변경", "#character-name"]
-];
+// 메뉴 항목(CastleQ가 정한 순서, 2026-12-08). 유령투표는 사망한 접시에만 나온다.
+function menuItems(character) {
+
+    const dead = character.getIsDead();
+
+    return [
+        { label: "캐릭터 변경", run: () => pressButton("#character-replace") },
+        { label: "사망표시", run: (token) => toggleDead(token, character) },
+        { label: "선/악 변경", run: () => pressButton("#character-image-toggle") },
+        dead && {
+            label: character.getHasGhostVote() ? "유령투표 (남음)" : "유령투표 (사용함)",
+            run: (token) => getPad().setGhostVoteForToken(token, !character.getHasGhostVote())
+        },
+        { label: "이름 변경", run: () => pressButton("#character-name") },
+        { label: "위키보기", wiki: characterWiki(character) }
+    ].filter(Boolean);
+
+}
+
+// 그 캐릭터의 위키 주소(grimoire/characters.js 가 창 버튼에 맞춰 둔 값). 빈 접시이거나
+// 미공개 캐릭터(위키 첫 화면으로만 감)면 캐릭터 페이지가 없는 것으로 보고 빈 값.
+function characterWiki(character) {
+
+    const button = lookupOne("#character-show-token");
+
+    if (character.isEmpty() || button.dataset.wikiUnreleased) {
+        return "";
+    }
+
+    return button.dataset.wikiId || "";
+
+}
+
+function getPad() {
+    return lookupOne(".js--pad").pad;
+}
+
+// 되살리면 유령투표가 돌아오는 게 규칙이라(Pad#toggleDead), 실수로 되살렸다가 다시 사망표시하면
+// 쓴 유령투표가 되살아난다. 되살릴 때 쓴 상태였으면 표시해 두고, 다시 사망하면 되돌린다.
+// shortcut: 표시는 화면(토큰 요소)에만 둬서 새로고침 사이에는 이어지지 않는다 — 필요하면 저장 칸에 넣는다.
+function toggleDead(token, character) {
+
+    const wasDead = character.getIsDead();
+
+    if (wasDead) {
+        token.dataset.ghostSpent = character.getHasGhostVote() ? "" : "1";
+    }
+
+    pressButton("#character-shroud-toggle");
+
+    if (!wasDead && token.dataset.ghostSpent === "1" && character.getIsDead()) {
+        getPad().setGhostVoteForToken(token, false);
+    }
+
+    if (!wasDead) {
+        delete token.dataset.ghostSpent;
+    }
+
+}
 
 let current = null;
 
@@ -45,7 +97,7 @@ function onKey(event) {
 
 }
 
-function runItem(selector) {
+function pressButton(selector) {
 
     if (selector === "#character-name") {
 
@@ -70,7 +122,7 @@ tokenObserver.on("plate-menu", ({ detail }) => {
 
     close();
 
-    const { element } = detail;
+    const { element, character } = detail;
     const plate = element.getBoundingClientRect();
     const board = lookupOne(".js--pad").getBoundingClientRect();
     const cx = plate.left + plate.width / 2;
@@ -93,19 +145,31 @@ tokenObserver.on("plate-menu", ({ detail }) => {
     box.className = "plate-menu__box";
     box.setAttribute("role", "menu");
 
-    ITEMS.forEach(([label, selector]) => {
+    menuItems(character).forEach(({ label, run, wiki }) => {
 
-        const button = document.createElement("button");
+        // 위키보기는 진짜 링크로 새 창을 연다(웨일 모바일 창에서 프로그램이 연 새 창은 깨짐).
+        // 위키 페이지가 없으면 누를 수 없는 버튼으로 둔다.
+        const item = document.createElement(wiki ? "a" : "button");
 
-        button.type = "button";
-        button.className = "plate-menu__item";
-        button.setAttribute("role", "menuitem");
-        button.textContent = label;
-        button.addEventListener("click", () => {
-            close();
-            runItem(selector);
-        });
-        box.append(button);
+        item.className = "plate-menu__item";
+        item.setAttribute("role", "menuitem");
+        item.textContent = label;
+
+        if (wiki) {
+            item.href = wiki;
+            item.target = "_blank";
+            item.rel = "noopener";
+            item.addEventListener("click", close);
+        } else {
+            item.type = "button";
+            item.disabled = !run;
+            item.addEventListener("click", () => {
+                close();
+                run(element);
+            });
+        }
+
+        box.append(item);
 
     });
 

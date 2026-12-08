@@ -308,9 +308,10 @@ tokenObserver.on("character-click", ({ detail }) => {
     }
     recentReminders.dataset.coords = JSON.stringify(pad.getTokenPosition(element));
 
-    // 참가자용 마도서의 빈 접시는 창 대신 접시 둘레에 부채꼴 메뉴를 띄운다(processes/plate-menu.js).
-    // 메뉴 항목은 이 창의 버튼을 그대로 누르므로, 위에서 맞춘 data-token 을 함께 쓴다.
-    if (IS_PLAY_MODE && character.isEmpty()) {
+    // 참가자용 마도서의 참가자 접시는 창 대신 말상자 메뉴를 띄운다(processes/plate-menu.js).
+    // 메뉴 항목은 이 창의 버튼을 그대로 누르므로, 위에서 맞춘 data-token·위키 주소를 함께 쓴다.
+    // 전설·설화 토큰은 예전 창 그대로.
+    if (IS_PLAY_MODE && !["fabled", "loric"].includes(character.getTeam())) {
         tokenObserver.trigger("plate-menu", { element, character });
         return;
     }
