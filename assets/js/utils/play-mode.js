@@ -23,9 +23,91 @@ function clampFraction(value) {
     return Number.isFinite(number) ? Math.min(1, Math.max(0, number)) : 0;
 }
 
+// 링크의 자리 정보(g)는 주소가 짧도록 주소에서 바뀌지 않는 글자만 쓴다(2026-12-08, 옛 JSON은 7인 약 700자).
+//   비율.자리들[.이름들]
+//   - 비율: 판 세로/가로 × 100 을 36진수로
+//   - 자리들: 접시마다 4글자 = 가로·세로 위치(0~999, 1/1000 단위)를 36진수 2글자씩
+//   - 이름들: 이름이 하나라도 있을 때만, 줄바꿈으로 이은 이름을 UTF-8 → base64url
+// 예전 링크의 JSON 형식({…})도 그대로 읽는다.
+
+function toBase64Url(text) {
+
+    let binary = "";
+
+    new TextEncoder().encode(text).forEach((byte) => {
+        binary += String.fromCharCode(byte);
+    });
+
+    return window.btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+}
+
+function fromBase64Url(code) {
+
+    const binary = window.atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+
+    return new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0)));
+
+}
+
+function pair(fraction) {
+    return Math.round(clampFraction(fraction) * 999).toString(36).padStart(2, "0");
+}
+
+/**
+ * 자리 정보를 링크용 짧은 글자로 만든다(grimoire/export.js).
+ *
+ * @param  {{r: Number, p: Array.<Array>}} data
+ * @return {String}
+ */
+export function encodeSeats({ r, p }) {
+
+    const ratio = Math.round(r * 100).toString(36);
+    const spots = p.map(([, x, y]) => pair(x) + pair(y)).join("");
+    const names = p.map(([name]) => String(name || "").replace(/\n/g, " "));
+
+    return names.some(Boolean)
+        ? ratio + "." + spots + "." + toBase64Url(names.join("\n"))
+        : ratio + "." + spots;
+
+}
+
+// 짧은 형식을 옛 JSON과 같은 모양({ r, p })으로 푼다. 틀린 모양이면 null.
+function decodeShort(raw) {
+
+    const [ratio, spots = "", names] = raw.split(".");
+
+    if (!/^[0-9a-z]+$/.test(ratio || "") || !/^[0-9a-z]*$/.test(spots) || spots.length % 4) {
+        return null;
+    }
+
+    let nameList = [];
+
+    if (names) {
+        try {
+            nameList = fromBase64Url(names).split("\n");
+        } catch (ignore) {
+            nameList = [];
+        }
+    }
+
+    const p = [];
+
+    for (let index = 0; index < spots.length; index += 4) {
+        p.push([
+            nameList[index / 4] || "",
+            parseInt(spots.slice(index, index + 2), 36) / 999,
+            parseInt(spots.slice(index + 2, index + 4), 36) / 999
+        ]);
+    }
+
+    return { r: parseInt(ratio, 36) / 100, p };
+
+}
+
 /**
  * 링크의 자리 정보를 읽는다. 남이 만든 링크라 모양을 하나하나 검사한다.
- * 형식: { r: 판 세로/가로 비율, p: [[이름, 가로 위치(0~1), 세로 위치(0~1)], …] }
+ * 결과: { ratio: 판 세로/가로 비율, seats: [[이름, 가로 위치(0~1), 세로 위치(0~1)], …] }
  *
  * @param  {String} raw
  * @return {{ratio: Number, seats: Array.<Array>}}
@@ -35,7 +117,7 @@ export function parseSeats(raw) {
     let data = null;
 
     try {
-        data = JSON.parse(raw || "null");
+        data = String(raw || "").startsWith("{") ? JSON.parse(raw) : decodeShort(String(raw || ""));
     } catch (ignore) {
         data = null;
     }

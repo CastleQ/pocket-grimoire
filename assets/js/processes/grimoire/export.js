@@ -17,6 +17,9 @@ import {
     lookupOne,
     lookupOneCached
 } from "../../utils/elements.js";
+import {
+    encodeSeats
+} from "../../utils/play-mode.js";
 import Observer from "../../classes/Observer.js";
 
 const gameObserver = Observer.create("game");
@@ -120,7 +123,7 @@ button.addEventListener("click", () => {
         url.search = "";
         url.hash = "";
         url.searchParams.set("play", token);
-        url.searchParams.set("g", JSON.stringify(seats));
+        url.searchParams.set("g", encodeSeats(seats));
 
         const link = url.toString();
 
