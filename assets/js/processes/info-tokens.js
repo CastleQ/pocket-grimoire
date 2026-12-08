@@ -155,6 +155,16 @@ function wireCharacterSelect(token, initialId = "", max = PLATE_MAX, notInPlay =
     };
 
     plateResets.add(reset);
+
+    // 악마의 속임수(지금 보이는 묶음)와 같은 캐릭터를 보여 준다. 반대 방향은 confirm()에서.
+    if (notInPlay) {
+        Observer.create("token").on("bluff", ({ detail }) => {
+            const group = detail.data.groups[detail.data.index];
+            selected = (group ? group.set : []).filter(Boolean);
+            draw();
+        });
+    }
+
     token.forgetPlates = () => plateResets.delete(reset);
 
     // #character-list는 "그리모어" 접이식 패널(<details id="grimoire">) 안에 있다.
@@ -182,6 +192,10 @@ function wireCharacterSelect(token, initialId = "", max = PLATE_MAX, notInPlay =
         confirm() {
             selected = picking.slice();
             draw();
+
+            if (notInPlay) {
+                Observer.create("game").trigger("not-in-play-picked", { ids: selected });
+            }
         },
 
         hide() {

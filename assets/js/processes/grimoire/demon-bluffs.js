@@ -259,6 +259,21 @@ TokenStore.ready((tokenStore) => {
 
     };
 
+    // "이 캐릭터들은 게임에 없습니다" 정보 토큰에서 고른 캐릭터를 지금 보이는 속임수 접시에 넣는다(info-tokens.js).
+    gameObserver.on("not-in-play-picked", ({ detail }) => {
+
+        const group = bluffGroups.getVisibleGroup();
+
+        [0, 1, 2].forEach((index) => {
+            group.setCharacter(detail.ids[index] && tokenStore.getCharacter(detail.ids[index]), index);
+            group.setSetIndex(index);
+            group.redrawButton();
+        });
+
+        bluffGroups.maybeAnnounceUpdate();
+
+    });
+
     gameObserver.on("clear", clearBluffs);
     gameObserver.on("plates-reset", clearBluffs);
 
