@@ -118,7 +118,8 @@ button.addEventListener("click", () => {
 
     saveSharedSheet(payload).then((token) => {
 
-        const url = new URL(window.location.href);
+        // 링크 미리보기 제목이 "메모용 마도서"인 고정 페이지(bake.sh 가 index.html 사본으로 굽는다).
+        const url = new URL("play.html", window.location.href);
 
         url.search = "";
         url.hash = "";

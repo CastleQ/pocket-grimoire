@@ -51,6 +51,9 @@ node tools/rewrite-images.js "$BASE"
 curl -s "http://localhost:8000/ko_KR/sheet" -o docs/sheet.html
 node -e 'const fs=require("fs"),base=process.argv[1],p="docs/sheet.html";let h=fs.readFileSync(p,"utf8");h=h.replace(/src="\/build\//g,"src=\""+base+"/build/");fs.writeFileSync(p,h);console.log("   docs/sheet.html = "+h.length+" bytes");' "$BASE"
 node tools/build-sheet-og.js || { echo "❌ 시트 미리보기 페이지 생성 실패"; exit 1; }
+# 참가자용 마도서 링크 미리보기: 봇은 스크립트를 안 돌리고 ?play= 도 구분 못 하므로 제목만 바꾼 앱 사본을 둔다.
+# 링크는 play.html?play=…(grimoire/export.js). 예전 /?play= 링크도 그대로 열린다.
+node -e 'const fs=require("fs");let h=fs.readFileSync("docs/index.html","utf8");const t="메모용 마도서";const a=h.replace(/<title>[^<]*<\/title>/,"<title>"+t+"</title>").replace(/(property="og:title" content=")[^"]*"/,"$1"+t+"\"");if(a===h||!a.includes("og:title\" content=\""+t)){console.error("og:title 교체 실패");process.exit(1);}fs.writeFileSync("docs/play.html",a);console.log("   docs/play.html(메모용 마도서 미리보기) = "+a.length+" bytes");' || { echo "❌ 메모용 마도서 미리보기 페이지 생성 실패"; exit 1; }
 
 echo "▶ 6/7 빌드 자원 + 참가자 페이지 복사 + Jekyll 비활성화..."
 rm -rf docs/build && cp -r public/build docs/build
