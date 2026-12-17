@@ -298,6 +298,8 @@ tokenObserver.on("character-click", ({ detail }) => {
         ? showButton.dataset.labelWiki
         : showButton.dataset.labelDefault
     );
+    // 위키가 없으면 이 버튼은 [토큰 크게 보여주기]와 같은 일을 하므로 숨긴다.
+    showButton.closest("li").hidden = !wikiId;
     // Wiki 바로가기일 때만 보라색·흰 글자 (마도서 메뉴 [공식 Wiki 사이트 바로가기]와 같은 색)
     if (wikiId) {
         showButton.style.setProperty("--bg-colour", "#542152");
@@ -376,6 +378,18 @@ TokenStore.ready(() => {
             return;
 
         }
+
+        tokenDialog.setIds([
+            pad.getCharacterByToken(getToken(target)).getId()
+        ]);
+        tokenDialog.show();
+
+        hideDialog(target);
+
+    });
+
+    // [토큰 크게 보여주기]: 위키 버튼과 따로, 언제나 토큰을 크게 보여 준다(2026-12-17 되살림).
+    lookupOne("#character-show-big").addEventListener("click", ({ target }) => {
 
         tokenDialog.setIds([
             pad.getCharacterByToken(getToken(target)).getId()
