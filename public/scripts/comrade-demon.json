@@ -80,7 +80,7 @@
       "https://botc.app/assets/nightwatchman_g-CaasqmRn.webp",
       "https://botc.app/assets/nightwatchman_e-DcwB8vOD.webp"
     ],
-    "ability": "게임당 1번, 밤에 참가자 1명을 선택합니다: 그는 당신이 야경꾼임을 알게 됩니다.",
+    "ability": "게임당 1번, 밤에, 참가자 1명을 선택합니다: 그는 당신이 야경꾼임을 알게 됩니다.",
     "firstNight": 69,
     "firstNightReminder": "야경꾼이 참가자 1명을 선택할 수 있습니다. 야경꾼을 재우고, 대상을 깨웁니다. *이 참가자는* 정보 토큰과 야경꾼 토큰을 보여주고, 야경꾼을 가리킵니다. :reminder:",
     "otherNight": 88,
@@ -164,7 +164,7 @@
       "https://botc.app/assets/spy_e-DU0tdGGe.webp",
       "https://botc.app/assets/spy_g-7hnV_AFT.webp"
     ],
-    "ability": "매일 밤, 마도서를 확인해 봅니다. 당신은 선한 팀 소속의 특정 주민 또는 외지인으로 위장될 수도 있습니다(사망한 상태에서도).",
+    "ability": "매일 밤, 마도서를 확인해 봅니다. 당신은 선한 팀 소속의 특정 주민 또는 외지인으로 위장될 수도 있습니다(사망한 상태더라도).",
     "firstNight": 71,
     "firstNightReminder": " 첩자에게 충분한 시간 동안 마도서를 보여줍니다.",
     "otherNight": 91,
@@ -253,7 +253,7 @@
       "https://botc.app/assets/lilmonsta_g-DD3Lbp-C.webp"
     ],
     "team": "demon",
-    "ability": "매일 밤, 하수인들은 누가 릴 몬스타를 돌볼지 선택합니다. 돌보는 참가자는 \"악마입니다.\" 매일 밤*, 참가자 1명이 사망할 수 있습니다. [하수인 +1명]",
+    "ability": "매일 밤, 하수인들은 누가 릴 몬스타를 돌볼지 선택합니다. 돌보는 참가자는 \"악마입니다\". 매일 밤*, 참가자 1명이 사망할 수 있습니다. [하수인 +1명]",
     "firstNight": 29,
     "firstNightReminder": "하수인들을 깨웁니다. 하수인들이 참가자 1명을 선택합니다. :reminder: 하수인들을 재웁니다. 대상을 깨우고, *당신은* 정보 토큰과 릴 몬스타 토큰을 보여줍니다.",
     "otherNight": 52,
