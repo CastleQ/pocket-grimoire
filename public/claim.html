@@ -492,8 +492,13 @@ function showStoryteller() {
 }
 // 이야기꾼이 플레이하는 시트의 로고(링크의 logo=, 시트 _meta.logo). 없거나 못 불러오면 생략.
 function showSheetLogo() {
+  // logo=<이름> → PG+ 판 로고(공식 3종 tb·bmr·snv 포함), logo64=<base64url> → 바깥 로고 주소, logo=https://… → 옛 링크.
+  // 링크에 주소를 그대로 넣으면 카카오톡이 미리보기를 안 만들어서 바꿨다(distribute.js, 2026-12-19).
   let url = params.get("logo") || "";
-  if (/^(tb|bmr|snv)$/.test(url)) { url = "guide/img/logo_" + url + ".webp"; } // 공식 3종: 판 로고
+  if (!url && params.get("logo64")) {
+    try { url = window.atob(params.get("logo64").replace(/-/g, "+").replace(/_/g, "/")); } catch (ignore) { url = ""; }
+  }
+  if (/^[a-z0-9_-]{1,40}$/.test(url)) { url = "guide/img/logo_" + url + ".webp"; }
   else if (!/^https:\/\/\S+$/.test(url)) { return; }
   const img = el("sheet-logo");
   img.onload = function () { img.classList.remove("hidden"); };
