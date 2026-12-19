@@ -40,6 +40,8 @@
   .char-flavor { font-family:"Sanhayeop", serif; font-size:16px; color:#000; font-style:italic; line-height:1.6; margin:-12px 8px 24px; word-break:keep-all; }
   .name-label { font-size:1.3rem; font-weight:800; margin:18px 0 10px; }
   .name-input { width:100%; padding:14px; font-size:1.1rem; border:3px solid #333; border-radius:6px; text-align:center; }
+  /* 이름은 참가자용 마도서에 그대로 보이므로 캐릭터를 적지 않게(2026-12-19) */
+  .name-warn { margin:8px 2px 0; font-size:.92rem; line-height:1.45; color:#b3261e; font-weight:700; word-break:keep-all; }
   .msg { font-size:1.15rem; line-height:1.7; }
   .overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; padding:24px; }
   .modal { background:#efe6d6 url("build/img/parchment-bg.webp") center / cover no-repeat; border:3px solid var(--btn-border); border-radius:10px; padding:24px; max-width:340px; width:100%; text-align:center; }
@@ -104,6 +106,7 @@
     <div class="char-flavor hidden" id="char-flavor"></div>
     <div class="name-label">이름 입력</div>
     <input class="name-input" id="player-name" type="text" placeholder="이름을 입력하세요" autocomplete="off">
+    <div class="name-warn">⚠️ 캐릭터 이름이나 정보는 적지 마세요.<br>이 이름은 다른 참가자들의 마도서에 그대로 보입니다.</div>
     <button class="btn" id="btn-submit">이야기꾼에게 보내기</button>
   </div>
   <div id="screen-done" class="hidden">
@@ -120,6 +123,12 @@
       <div class="tips-list" id="tips-list"></div>
       <button class="tips-more hidden" id="tips-more">더 보기 ↓</button>
     </div>
+  </div>
+</div>
+<div id="name-warn-overlay" class="overlay hidden">
+  <div class="modal">
+    <p style="word-break:keep-all"><b>⚠️ 이름에 캐릭터 이름이 들어 있어요</b><br><br>이 이름은 다른 참가자들의 마도서에 그대로 보입니다. 본인 이름만 적어 주세요.</p>
+    <button class="btn" id="name-warn-ok">이름 다시 쓰기</button>
   </div>
 </div>
 <div id="confirm-overlay" class="overlay hidden">
@@ -483,8 +492,13 @@ function showStoryteller() {
 }
 // 이야기꾼이 플레이하는 시트의 로고(링크의 logo=, 시트 _meta.logo). 없거나 못 불러오면 생략.
 function showSheetLogo() {
+  // logo=<이름> → PG+ 판 로고(공식 3종 tb·bmr·snv 포함), logo64=<base64url> → 바깥 로고 주소, logo=https://… → 옛 링크.
+  // 링크에 주소를 그대로 넣으면 카카오톡이 미리보기를 안 만들어서 바꿨다(distribute.js, 2026-12-19).
   let url = params.get("logo") || "";
-  if (/^(tb|bmr|snv)$/.test(url)) { url = "guide/img/logo_" + url + ".webp"; } // 공식 3종: 판 로고
+  if (!url && params.get("logo64")) {
+    try { url = window.atob(params.get("logo64").replace(/-/g, "+").replace(/_/g, "/")); } catch (ignore) { url = ""; }
+  }
+  if (/^[a-z0-9_-]{1,40}$/.test(url)) { url = "guide/img/logo_" + url + ".webp"; }
   else if (!/^https:\/\/\S+$/.test(url)) { return; }
   const img = el("sheet-logo");
   img.onload = function () { img.classList.remove("hidden"); };
@@ -516,9 +530,18 @@ el("confirm-yes").addEventListener("click", function () {
     window.alert("문제가 발생했습니다:\n" + err.message);
   });
 });
+el("name-warn-ok").addEventListener("click", function () {
+  el("name-warn-overlay").classList.add("hidden");
+  el("player-name").focus();
+  el("player-name").select();
+});
 el("btn-submit").addEventListener("click", function () {
   const name = el("player-name").value.trim();
   if (!name) { window.alert("이름을 입력해주세요."); return; }
+  // 뽑은 캐릭터 이름이 들어 있으면 보내지 않는다(띄어쓰기·대소문자 무시). 돌려 말한 것까지는 못 잡는다 → 위 경고문.
+  const squash = function (text) { return String(text || "").replace(/\s+/g, "").toLowerCase(); };
+  const charName = squash(el("char-name").textContent);
+  if (charName && squash(name).indexOf(charName) !== -1) { el("name-warn-overlay").classList.remove("hidden"); return; }
   el("btn-submit").disabled = true; el("btn-submit").textContent = "보내는 중...";
   submitName(claimState.slotId, name).then(function () {
     claimState.submitted = true; saveState(claimState);
