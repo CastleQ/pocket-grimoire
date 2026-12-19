@@ -31,7 +31,9 @@ function menuItems(character) {
             run: (token) => getPad().setGhostVoteForToken(token, !character.getHasGhostVote())
         },
         { label: "이름 변경", run: () => pressButton("#character-name") },
-        { label: "위키보기", wiki: characterWiki(character) }
+        { label: "위키보기", wiki: characterWiki(character) },
+        // 맨 아래(CastleQ 2026-12-19). 참가자 이름까지 지워지므로 한 번 묻는다.
+        { label: "토큰 제거", run: () => window.confirm("이 토큰을 제거할까요?") && pressButton("#character-remove") }
     ].filter(Boolean);
 
 }
