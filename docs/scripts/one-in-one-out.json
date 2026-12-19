@@ -221,7 +221,7 @@
       "https://release.botc.app/resources/characters/carousel/farmer_e.webp"
     ],
     "team": "townsfolk",
-    "ability": "당신이 밤에 사망하면, 생존한 선한 참가자 1명이 농부가 됩니다.",
+    "ability": "당신이 밤에 사망할 때, 생존한 선한 참가자 1명이 농부가 됩니다.",
     "flavor": "높으신 분들이라고 해서 밥 없이 살 수 있는 건 아니지. 우리 없이는 이 도시는 굶어 죽는단다.",
     "otherNight": 69,
     "otherNightReminder": "농부가 밤에 사망하면, 생존한 선한 참가자 1명을 깨웁니다. *당신은* 정보 토큰과 농부 토큰을 보여줍니다."
@@ -248,12 +248,12 @@
       "https://release.botc.app/resources/characters/carousel/ogre_e.webp"
     ],
     "team": "outsider",
-    "ability": "당신의 첫 번째 밤에, (당신을 제외하고) 참가자 1명을 선택합니다: 당신은 그와 같은 팀(어느 팀인지까지는 알지 못하지만)이 됩니다. (취함/중독 상태에서도)",
+    "ability": "당신의 첫 번째 밤에, (당신을 제외하고) 참가자 1명을 선택합니다: 당신은 그와 같은 팀(어느 팀인지까지는 알지 못하지만)이 됩니다. (취함/중독 상태더라도)",
     "flavor": "<으르렁><씨익></으르렁>",
     "firstNight": 72,
     "firstNightReminder": "오우거가 참가자 1명을 선택합니다. :reminder:",
     "reminders": [
-      "선택"
+      "친구"
     ]
   },
   {
@@ -288,7 +288,7 @@
       "https://release.botc.app/resources/characters/tb/recluse_e.webp"
     ],
     "team": "outsider",
-    "ability": "당신은 악한 팀 소속의 하수인 또는 악마로 위장될 수도 있습니다(사망한 상태에서도).",
+    "ability": "당신은 악한 팀 소속의 하수인 또는 악마로 위장될 수도 있습니다(사망한 상태더라도).",
     "flavor": "히익... 꺼, 꺼져 이놈아... 이 썩을 자식아... 내 거, 내 거에 더러운 손 대지마! 크르르. 저, 저 남쪽 어딘가서... 으, 으시시한 것들이... 너 따라오고 있어, 알아?! 썩 꺼지라고 했지! 나, 나는... 그런거 몰라! 악마니 귀신이니 뭐니... 나랑은 상관없단 말이야! 당장 꺼져, 이 자식아!",
     "jinxes": [
       {
@@ -342,7 +342,7 @@
       "https://release.botc.app/resources/characters/tb/spy_g.webp"
     ],
     "team": "minion",
-    "ability": "매일 밤, 마도서를 확인해 봅니다. 당신은 선한 팀 소속의 특정 주민 또는 외지인으로 위장될 수도 있습니다(사망한 상태에서도).",
+    "ability": "매일 밤, 마도서를 확인해 봅니다. 당신은 선한 팀 소속의 특정 주민 또는 외지인으로 위장될 수도 있습니다(사망한 상태더라도).",
     "flavor": "실력 좋은 양조사라면 잘 알지. 첩자를 두 배로 보이게 만드는 술이야말로 가장 빠르고 확실한 화근이라는 걸.",
     "firstNight": 71,
     "firstNightReminder": " 첩자에게 충분한 시간 동안 마도서를 보여줍니다.",
@@ -446,7 +446,7 @@
     "otherNightReminder": "팡 구가 참가자 1명을 선택합니다. :reminder: 외지인을 선택했다면(오직 1번만): 해당 외지인 토큰을 여분의 팡 구 토큰으로 대체합니다. 팡 구를 재웁니다. 대상을 깨웁니다. *당신은* 토큰과 팡 구 토큰을 보여주고 엄지를 내립니다. :reminder:",
     "reminders": [
       "사망",
-      "첫번째"
+      "첫 번째"
     ],
     "setup": true
   },
