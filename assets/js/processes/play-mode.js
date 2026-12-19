@@ -177,10 +177,10 @@ function keepAllInside() {
 
 if (IS_PLAY_MODE) {
 
-    // 캐릭터 고르기 목록 맨 앞에 빈 접시(캐릭터 변경으로 접시를 비울 수 있게, 2026-12-19).
+    // 캐릭터 고르기 목록 맨 끝에 빈 접시(잘못 짐작해 올린 캐릭터를 다시 "모름"으로 되돌리게, 2026-12-19).
     // 목록은 grimoire/general.js 가 시트를 고를 때마다 새로 만든다 → 그 다음에 끼워 넣는다.
     gameObserver.on("characters-selected", () => TokenStore.ready((tokenStore) => {
-        lookupOne("#character-list__list").prepend(tokenStore.getEmptyCharacter().drawList());
+        lookupOne("#character-list__list").append(tokenStore.getEmptyCharacter().drawList());
     }));
 
     // 어떤 경우에도 토큰이 판 밖으로 나가지 않게 한다(classes/Tokens.js keepInside).
