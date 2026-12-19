@@ -145,6 +145,7 @@ DB 재구축 후 캐릭터 / 진크스 / 시나리오 수를 반드시 확인한
 - `_meta`의 `firstNight` / `otherNight` 배열은 **이름이 아니라 id로** 적는다. `dusk`·`minioninfo`·`demoninfo`·`dawn` 같은 특수 키가 섞인다.
 - **수정본 시트를 받으면 JSON을 통째로 덮어쓰고 `_meta.name`만 기존 PG+ 이름으로 되돌린다**(CastleQ 방침). 새 시트는 먼저 기존 manifest에 같은 이름이 있는지 확인한다(갱신일 수 있음).
   - **덮어쓰기 전에 옛 JSON과 새 JSON을 캐릭터 id·항목(키)별로 대조한다.** 값이 바뀐 것(수정)은 그대로 덮어쓴다. 옛 쪽에만 있고 새 쪽에서 **사라지는** 캐릭터·항목(예: PG+가 따로 넣은 `flavor`)이 있으면 덮어쓰기 전에 목록을 보여 주고 CastleQ에게 되묻는다. 예: `fall-of-rome.json`의 `flavor` 27개는 PG+가 제작자 연감에서 넣은 것이다(2026-11-17).
+- **밀주업자(`bootlegger`)는 시트 캐릭터로 넣지 않는다**(CastleQ 2026-12-19). 시트의 특별 규칙은 `_meta.bootlegger`에 쓰면 시트 화면 "특별 규칙" 칸에 나오고, 밀주업자 아이콘은 자동으로 붙지 않는다.
 - **manifest의 `file` 이름은 `[a-z0-9-]+.json`만, 한 번 정하면 바꾸지 않는다.** 이 이름이 공유 링크 주소 `sheet-<파일이름>.html`이 되어(§8 시트 링크 미리보기), 바꾸거나 시트를 빼면 이미 퍼진 그 시트의 공유 링크가 404가 된다. 시트를 뺄 때는 CastleQ에게 이 점을 알린다.
 - **용어:** PG+ 데이터(앱·가이드·징크스·징크스 원고 `tools/wiki/jinx-ko`)는 `참가자·지명`(2026-10 통일), AAB 규칙 위키·외부 번역 자료는 `플레이어·지목`. 외부 자료와 대조할 때는 용어를 먼저 맞춰 바꾼 뒤 비교한다. 공식 영어 최신 데이터: `https://raw.githubusercontent.com/ThePandemoniumInstitute/botc-release/main/resources/data/{roles,nightsheet}.json`.
 - **`bloodstar.xyz`는 주소가 사라졌다(2026-11 확인, DNS 없음·보관소 사본 없음).** 시트 그림·로고에 이 주소가 있으면 앱에서 깨진다. 공식 캐릭터는 이름·유형·능력을 대조해 `https://castleq.github.io/pocket-grimoire/img/official/<공식id>_0.webp`(선악 두 장이면 `_1`도)로, 구할 곳 없는 그림은 `image`를 지운다(앱이 유형 기본 그림을 넣음). 홈브류 원본은 botchomebrew.wiki의 `assets/media/full/art/<slug>-<스크립트>.png.webp`(591px)에 있을 수 있다 → `img/official/<id>_0.webp`(400px)로 넣고 시트 주소를 바꾼다.
@@ -208,6 +209,7 @@ DB 재구축 후 캐릭터 / 진크스 / 시나리오 수를 반드시 확인한
 | 정발 번역 기준 | `tools/official-master.json` (공식 캐릭터의 단일 기준. 눈금 주의 — 함정 ⑪) |
 | 내장 시트 | `public/scripts/*.json` / `public/scripts/manifest.json` |
 | 시트 선택·`_meta` 처리 | `assets/js/processes/setup/select-edition.js` |
+| 시나리오 선택 검색 | `select-edition.js`(`#edition-search`) — 이름·제작자·묶음 이름 + 시트 속 캐릭터 이름(bake가 `tools/build-sheet-search.js`로 `docs/scripts/search-index.json` 생성) + 손으로 고른 키워드(manifest 시트의 `keywords` 배열, 공식은 `OFFICIAL_SHEETS`의 `keywords`) |
 | 시트 공유 | `assets/js/processes/setup/sheet-share.js` — 내장 시트면 `sheet-<키>.html?s=번호`, 아니면 `sheet.html?s=번호` |
 | 시트 링크 미리보기 | `tools/build-sheet-og.js` — bake가 `docs/sheet-<키>.html`(오픈그래프 제목 `{시트 이름} - 캐릭터 시트`)을 굽는다. 키: 공식 `tb`·`bmr`·`snv`(`select-edition.js`의 `OFFICIAL_SHEETS`와 **두 곳 함께**), 그 밖은 manifest 파일 이름 |
 | 시트 열기/공유 연결 | `assets/js/processes/setup/character-sheet.js` |
@@ -239,7 +241,7 @@ DB 재구축 후 캐릭터 / 진크스 / 시나리오 수를 반드시 확인한
 - ⚠️ **`Jinx: unable to find target role`은 무해하지 않다.** 함정 ⑩ 참조.
 - **Codespace 파이썬이 손상돼 있다**(`shutil` 없음). 네트워크·파일 작업은 Node나 curl로 한다.
 - **Claude 클라우드 세션(관리자 계정 root)에서는 `deploy.sh`가 준비 단계에서 멈춘다.** composer가 root에서 플러그인을 꺼 버려 `symfony-cmd: not found`가 나고, 그 뒤로 배포가 진행되지 않는다. 앞에 설정을 붙여 실행한다: `COMPOSER_ALLOW_SUPERUSER=1 bash deploy.sh "커밋 메시지"`
-- **클라우드 세션의 배포 순서:** `deploy.sh`는 **지금 가지**에 커밋·푸시한다. `git fetch origin && git checkout -B main origin/main && git merge --ff-only <작업가지>` → deploy → `git push origin main:<작업가지>`. 다른 대화가 main에 먼저 배포했을 수 있으니 fetch부터 한다. `merge --ff-only`가 실패하면(main이 갈라짐) 작업 가지에 `git merge origin/main`을 한 뒤 다시 한다. 검문만 시험할 때 `deploy.sh` 사본은 저장소 안에서 돌린다(맨 위에서 자기 폴더로 `cd`함).
+- **클라우드 세션의 배포 순서:** `deploy.sh`는 **지금 가지**에 커밋·푸시한다. `git fetch origin && git checkout -B main origin/main && git merge --ff-only <작업가지>` → deploy → `git push origin main:<작업가지>`. 다른 대화가 main에 먼저 배포했을 수 있으니 fetch부터 한다. `merge --ff-only`가 실패하면(main이 갈라짐) 작업 가지에 `git merge origin/main`을 한 뒤 다시 한다. 이 순서를 `&&`로 이어 쓰면 ff 실패 때 deploy가 건너뛰어진다 — 출력 로그 파일은 실행마다 새 이름으로 써야 지난 배포 로그를 이번 결과로 잘못 읽지 않는다(2026-12-19). 검문만 시험할 때 `deploy.sh` 사본은 저장소 안에서 돌린다(맨 위에서 자기 폴더로 `cd`함).
   - ⚠️ **오래 이어 쓴 세션은 DB가 옛 것이다.** `setup.sh`는 DB가 있으면 다시 넣지 않아, 다른 대화가 고친 캐릭터·징크스 원고가 빠진 채 구워져 **배포가 최신 번역을 옛 문장으로 되돌린다**(2026-11-23 사고). → 이제 자동으로 막는다: `setup.sh`는 재료(`assets/data/*.json`)가 DB 파일보다 새것이면 DB를 다시 만들고, `deploy.sh` 검문은 재료가 그대로인데 `docs/data`·`public/guide/data/jinxes.json`이 바뀌면 중단한다(의도한 변경이면 `DATA_CHANGE_OK=1 bash deploy.sh …`).
 - **클라우드 로컬 확인:** `docs/`를 `<폴더>/pocket-grimoire`로 링크해 `python3 -m http.server`로 띄우고 Playwright로 누른다. 공유 기능은 `route`로 `rpc/save_shared_sheet`·`rpc/get_shared_sheet`를 가짜 응답으로 바꿔 **실데이터를 쓰지 않는다.**
   - 나눠주기를 누르는 확인은 **판을 먼저 골라야** 캐릭터 체크박스가 생긴다: `#select-edition-form`의 `edition` 라디오(`tb`)를 고르고 `requestSubmit()` → `#player-select input[name="character"]` 체크 → `#player-select-distribute`. `rest/v1/games`·`slots`는 `route`로 가짜 응답.
