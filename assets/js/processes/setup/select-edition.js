@@ -469,7 +469,7 @@ const scriptsBase = (typeof URLS !== "undefined" && URLS.scriptsBase) || "/scrip
 export const OFFICIAL_SHEETS = [
     { value: "tb", name: "Trouble Brewing(점철되는 혼란)", keywords: ["TB", "트브", "기본판", "트러블", "트러블브루잉"] },
     { value: "bmr", name: "Bad Moon Rising(피로 물든 달)", keywords: ["BMR", "배드문", "악한달", "피로물든달"] },
-    { value: "snv", name: "Sects and Violets(화단에 꽃피운 이단)", keywords: ["SNV", "섹츠", "섹츠앤트러블"] },
+    { value: "snv", name: "Sects and Violets(화단에 꽃피운 이단)", keywords: ["SNV", "섹츠", "섹츠앤바이올렛"] },
     { value: "garden-of-sin", file: "garden-of-sin.json", name: "Garden of Sin(죄악의 정원)", preview: true, keywords: ["미출시", "베타"], logoWidth: "11.2em" },
     { value: "graveyard", file: "graveyard.json", name: "The Tomb(묘지)", preview: true, keywords: ["미출시", "베타", "무덤"], logoWidth: "11.2em" },
     { value: "midnight-manor", file: "midnight-manor.json", name: "Midnight in the House of the Damned(저주받은 자들의 저택의 밤)", preview: true, keywords: ["미출시", "베타", "저택"] }
