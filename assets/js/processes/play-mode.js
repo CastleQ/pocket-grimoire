@@ -64,6 +64,7 @@ function showStatus(message) {
 // ⚠️ 화면이 바뀌면 브라우저가 판 폭을 먼저 바꿔 버리므로, "바뀌기 전 판 크기"는 재지 말고 지난번 맞춘 값을 쓴다.
 // 그걸 재서 쓰던 첫 판은 화면이 늘었다 줄 때마다 토큰이 한쪽 끝에 몰려 배치가 무너졌다(2026-12-19).
 let lastPad = null;
+let lastViewportWidth = 0;
 
 // 캐릭터 토큰 폭: 판의 짧은 변 1/6쯤(작은 판은 1/5, 70px 까지), 최대 150px.
 function setTokenSize(padElement, width, height) {
@@ -124,6 +125,7 @@ function fitPadToScreen() {
     });
 
     lastPad = { width, height };
+    lastViewportWidth = window.innerWidth;
 
 }
 
@@ -182,13 +184,11 @@ if (IS_PLAY_MODE) {
     // 메뉴·창에서 무언가를 누른 뒤(그 일이 끝난 다음 차례에) 한 번 점검한다.
     document.addEventListener("click", () => window.setTimeout(keepAllInside));
 
-    // 웨일 "모바일 창"·화면 돌리기 등으로 크기가 바뀌면 다시 맞춘다.
-    // 글자를 치는 중(화면 자판이 높이를 줄임)에는 맞추지 않는다.
+    // 웨일 "모바일 창"·화면 돌리기 등으로 화면 폭이 바뀔 때만 다시 맞춘다.
+    // 높이만 바뀌는 경우(스크롤할 때 주소창이 숨고 나타남, 화면 자판)는 무시한다 — 판이 제멋대로 커졌다 작아졌다 했다(2026-12-19).
     window.addEventListener("resize", () => {
 
-        const active = document.activeElement;
-
-        if (!active || !(/^(INPUT|TEXTAREA|SELECT)$/).test(active.tagName)) {
+        if (window.innerWidth !== lastViewportWidth) {
             fitPadToScreen();
         }
 
