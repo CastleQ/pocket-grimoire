@@ -5,8 +5,7 @@
       "name": "심리사회 v1.1",
       "author": "DAVE B",
       "keywords": [
-        "사회심리",
-        "심리학"
+        "심리"
       ]
     },
     {
@@ -14,10 +13,8 @@
       "name": "대왕고래 양동이",
       "author": "할아버지(USIJ)",
       "keywords": [
-        "전체 캐릭터",
-        "모든 캐릭터",
-        "실험 캐릭터",
-        "연습용"
+        "고래시트",
+        "고래"
       ]
     },
     {
@@ -25,9 +22,7 @@
       "name": "7번 시트의 발라드 v6.0.0",
       "author": "TrashWarlock",
       "keywords": [
-        "Ballad of Seat 7",
-        "7번 자리",
-        "연감"
+        "7번 자리"
       ]
     },
     {
@@ -42,11 +37,7 @@
     {
       "file": "lunar-eclipse.json",
       "name": "월식",
-      "author": "Ekin",
-      "keywords": [
-        "Lunar Eclipse",
-        "달"
-      ]
+      "author": "Ekin"
     },
     {
       "file": "one-in-one-out.json",
@@ -60,23 +51,12 @@
     {
       "file": "everyone-can-play.json",
       "name": "Everyone Can Play",
-      "author": "Ben Burns",
-      "keywords": [
-        "누구나",
-        "입문",
-        "초보",
-        "쉬움"
-      ]
+      "author": "Ben Burns"
     },
     {
       "file": "friend-or-foe.json",
       "name": "피아식별",
-      "author": "CastleQ",
-      "keywords": [
-        "Friend or Foe",
-        "아군",
-        "적군"
-      ]
+      "author": "CastleQ"
     },
     {
       "file": "grimm-brothers-choir.json",
@@ -90,11 +70,7 @@
     {
       "file": "irrational-behavior.json",
       "name": "비이성적인 행동",
-      "author": "josh :)",
-      "keywords": [
-        "Irrational Behavior",
-        "광기"
-      ]
+      "author": "josh :)"
     }
   ],
   "homebrew": [
@@ -104,9 +80,7 @@
       "author": "Alex S",
       "keywords": [
         "로마의 몰락",
-        "로마",
-        "고대",
-        "역사"
+        "로마"
       ]
     },
     {
@@ -116,9 +90,7 @@
       "keywords": [
         "포켓몬",
         "포켓몬스터",
-        "진화",
-        "피카츄",
-        "게임"
+        "진화"
       ]
     },
     {
@@ -126,7 +98,6 @@
       "name": "💍반지의 제왕: 반지 원정대",
       "author": "CastleQ",
       "keywords": [
-        "Lord of the Rings",
         "LOTR",
         "반지",
         "톨킨",
@@ -150,9 +121,7 @@
       "keywords": [
         "이상한 나라의 앨리스",
         "앨리스",
-        "Alice",
-        "Wonderland",
-        "동화"
+        "Alice"
       ]
     },
     {
@@ -163,8 +132,7 @@
         "무협",
         "강호",
         "문파",
-        "중국",
-        "주막"
+        "중국"
       ]
     }
   ],
@@ -181,11 +149,7 @@
     {
       "file": "unlucky-soldiers.json",
       "name": "불행한 병사들",
-      "author": "Piranha",
-      "keywords": [
-        "병사",
-        "군인"
-      ]
+      "author": "Piranha"
     },
     {
       "file": "comrade-demon.json",
@@ -208,10 +172,7 @@
     {
       "file": "nobody-move.json",
       "name": "ㅅㅂ 아무도 움직이지마",
-      "author": "Brockwell",
-      "keywords": [
-        "Nobody Move"
-      ]
+      "author": "Brockwell"
     }
   ]
 }

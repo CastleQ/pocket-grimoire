@@ -467,9 +467,9 @@ const scriptsBase = (typeof URLS !== "undefined" && URLS.scriptsBase) || "/scrip
 // file 이 있는 시트는 미출시 공식 시트(클로즈베타): public/scripts/ 의 JSON 으로 로드하고, 이름은 _meta.name 과 같아야 한다.
 // value 는 공유 링크 키(sheet-<value>.html, tools/build-sheet-og.js 와 두 곳 함께)라 바꾸지 않는다.
 export const OFFICIAL_SHEETS = [
-    { value: "tb", name: "Trouble Brewing(점철되는 혼란)", keywords: ["TB", "트브", "기본판", "입문", "초보"] },
-    { value: "bmr", name: "Bad Moon Rising(피로 물든 달)", keywords: ["BMR", "피달"] },
-    { value: "snv", name: "Sects and Violets(화단에 꽃피운 이단)", keywords: ["SNV", "SV", "화꽃"] },
+    { value: "tb", name: "Trouble Brewing(점철되는 혼란)", keywords: ["TB", "트브", "기본판", "트러블", "트러블브루잉"] },
+    { value: "bmr", name: "Bad Moon Rising(피로 물든 달)", keywords: ["BMR", "배드문", "악한달", "피로물든달"] },
+    { value: "snv", name: "Sects and Violets(화단에 꽃피운 이단)", keywords: ["SNV", "섹츠", "섹츠앤트러블"] },
     { value: "garden-of-sin", file: "garden-of-sin.json", name: "Garden of Sin(죄악의 정원)", preview: true, keywords: ["미출시", "베타"], logoWidth: "11.2em" },
     { value: "graveyard", file: "graveyard.json", name: "The Tomb(묘지)", preview: true, keywords: ["미출시", "베타", "무덤"], logoWidth: "11.2em" },
     { value: "midnight-manor", file: "midnight-manor.json", name: "Midnight in the House of the Damned(저주받은 자들의 저택의 밤)", preview: true, keywords: ["미출시", "베타", "저택"] }
