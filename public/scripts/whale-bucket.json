@@ -493,7 +493,7 @@
       "https://botc.app/assets/cultleader_g-BYq1_U3R.webp",
       "https://botc.app/assets/cultleader_e-CXgWMt1A.webp"
     ],
-    "ability": "매일 밤, 생존한 이웃 1명과 같은 팀이 됩니다. 모든 선한 참가자가 교단에 가입하면, 당신이 속한 팀이 승리합니다.",
+    "ability": "매일 밤, 이웃 생존자 1명과 같은 팀이 됩니다. 모든 선한 참가자가 교단에 가입하면, 당신이 속한 팀이 승리합니다.",
     "firstNight": 70,
     "firstNightReminder": "사교 교주는 소속을 바꿀 수도 있습니다. 그렇게 했다면, *당신은* 정보 토큰을 보여주고 엄지를 펴서 신호를 줍니다.",
     "otherNight": 89,
@@ -727,7 +727,7 @@
       "https://botc.app/assets/nightwatchman_g-CaasqmRn.webp",
       "https://botc.app/assets/nightwatchman_e-DcwB8vOD.webp"
     ],
-    "ability": "게임당 1번, 밤에 참가자 1명을 선택합니다: 그는 당신이 야경꾼임을 알게 됩니다.",
+    "ability": "게임당 1번, 밤에, 참가자 1명을 선택합니다: 그는 당신이 야경꾼임을 알게 됩니다.",
     "firstNight": 69,
     "firstNightReminder": "야경꾼이 참가자 1명을 선택할 수 있습니다. 야경꾼을 재우고, 대상을 깨웁니다. *이 참가자는* 정보 토큰과 야경꾼 토큰을 보여주고, 야경꾼을 가리킵니다. :reminder:",
     "otherNight": 88,
@@ -1075,7 +1075,7 @@
       "https://botc.app/assets/farmer_g-aC9H7ek9.webp",
       "https://botc.app/assets/farmer_e-BKzmeJOt.webp"
     ],
-    "ability": "당신이 밤에 사망하면, 생존한 선한 참가자 1명이 농부가 됩니다.",
+    "ability": "당신이 밤에 사망할 때, 생존한 선한 참가자 1명이 농부가 됩니다.",
     "otherNight": 69,
     "otherNightReminder": "농부가 밤에 사망하면, 생존한 선한 참가자 1명을 깨웁니다. *당신은* 정보 토큰과 농부 토큰을 보여줍니다.",
     "team": "townsfolk",
@@ -1390,11 +1390,11 @@
       "https://botc.app/assets/ogre_g-B3Q_ybOi.webp",
       "https://botc.app/assets/ogre_e-k2lur_NF.webp"
     ],
-    "ability": "당신의 첫 번째 밤에, (당신을 제외하고) 참가자 1명을 선택합니다: 당신은 그와 같은 팀(어느 팀인지까지는 알지 못하지만)이 됩니다. (취함/중독 상태에서도)",
+    "ability": "당신의 첫 번째 밤에, (당신을 제외하고) 참가자 1명을 선택합니다: 당신은 그와 같은 팀(어느 팀인지까지는 알지 못하지만)이 됩니다. (취함/중독 상태더라도)",
     "firstNight": 72,
     "firstNightReminder": "오우거가 참가자 1명을 선택합니다. :reminder:",
     "reminders": [
-      "선택"
+      "친구"
     ],
     "team": "outsider",
     "flavor": "<으르렁><씨익></으르렁>"
@@ -1466,7 +1466,7 @@
       "https://botc.app/assets/recluse_g-DxMFqO0r.webp",
       "https://botc.app/assets/recluse_e-BUtHsTp3.webp"
     ],
-    "ability": "당신은 악한 팀 소속의 하수인 또는 악마로 위장될 수도 있습니다(사망한 상태에서도).",
+    "ability": "당신은 악한 팀 소속의 하수인 또는 악마로 위장될 수도 있습니다(사망한 상태더라도).",
     "team": "outsider",
     "jinxes": [
       {
@@ -1489,7 +1489,7 @@
     ],
     "ability": "게임당 1번만 지명할 수 있습니다. 그렇게 했고 지명받은 참가자가 악마가 아니라면, 그 참가자는 사망합니다.",
     "reminders": [
-      "지명불가"
+      "지명 불가"
     ],
     "team": "outsider",
     "flavor": "골렘 도움? 골렘 공격! 골렘 도움."
@@ -1652,7 +1652,7 @@
       "https://botc.app/assets/politician_g-CXCSDrvE.webp",
       "https://botc.app/assets/politician_e-CRiP_Thj.webp"
     ],
-    "ability": "당신이 속한 팀의 패배에 가장 크게 기여했다면, 팀을 바꾸고 승리합니다(사망한 상태라 하더라도).",
+    "ability": "당신이 속한 팀의 패배에 가장 크게 기여했다면, 팀을 바꾸고 승리합니다(사망한 상태더라도).",
     "team": "outsider",
     "flavor": "좋은 질문 주셔서 참으로 감사합니다. 정말입니다. 하지만 제가 보기에 여기서 질문의 진짜 의도는 말이죠..."
   },
@@ -1828,7 +1828,7 @@
       "https://botc.app/assets/spy_e-DU0tdGGe.webp",
       "https://botc.app/assets/spy_g-7hnV_AFT.webp"
     ],
-    "ability": "매일 밤, 마도서를 확인해 봅니다. 당신은 선한 팀 소속의 특정 주민 또는 외지인으로 위장될 수도 있습니다(사망한 상태에서도).",
+    "ability": "매일 밤, 마도서를 확인해 봅니다. 당신은 선한 팀 소속의 특정 주민 또는 외지인으로 위장될 수도 있습니다(사망한 상태더라도).",
     "firstNight": 71,
     "firstNightReminder": " 첩자에게 충분한 시간 동안 마도서를 보여줍니다.",
     "otherNight": 91,
@@ -2439,7 +2439,7 @@
       "https://botc.app/assets/lilmonsta_g-DD3Lbp-C.webp"
     ],
     "team": "demon",
-    "ability": "매일 밤, 하수인들은 누가 릴 몬스타를 돌볼지 선택합니다. 돌보는 참가자는 \"악마입니다.\" 매일 밤*, 참가자 1명이 사망할 수 있습니다. [하수인 +1명]",
+    "ability": "매일 밤, 하수인들은 누가 릴 몬스타를 돌볼지 선택합니다. 돌보는 참가자는 \"악마입니다\". 매일 밤*, 참가자 1명이 사망할 수 있습니다. [하수인 +1명]",
     "firstNight": 29,
     "firstNightReminder": "하수인들을 깨웁니다. 하수인들이 참가자 1명을 선택합니다. :reminder: 하수인들을 재웁니다. 대상을 깨우고, *당신은* 정보 토큰과 릴 몬스타 토큰을 보여줍니다.",
     "otherNight": 52,
@@ -2619,7 +2619,7 @@
       "https://botc.app/assets/vigormortis_e-0VJIslwJ.webp",
       "https://botc.app/assets/vigormortis_g-DP1UY2Jk.webp"
     ],
-    "ability": "매일 밤*, 참가자 1명을 선택합니다: 그는 사망합니다. 당신이 죽인 하수인은 능력을 유지하며, 그와 가까운 양쪽 이웃 주민 중 1명이 중독됩니다. [외지인 -1명]",
+    "ability": "매일 밤*, 참가자 1명을 선택합니다: 그는 사망합니다. 당신이 죽인 하수인은 능력을 유지하며, 그의 이웃 주민 중 1명이 중독됩니다. [외지인 -1명]",
     "otherNight": 48,
     "otherNightReminder": "비고르모르티스가 참가자 1명을 선택합니다. :reminder: 그가 하수인이면, 이웃 주민 1명을 중독시킵니다. :reminder: :reminder:",
     "reminders": [
@@ -2719,7 +2719,7 @@
     "otherNightReminder": "팡 구가 참가자 1명을 선택합니다. :reminder: 외지인을 선택했다면(오직 1번만): 해당 외지인 토큰을 여분의 팡 구 토큰으로 대체합니다. 팡 구를 재웁니다. 대상을 깨웁니다. *당신은* 토큰과 팡 구 토큰을 보여주고 엄지를 내립니다. :reminder:",
     "reminders": [
       "사망",
-      "첫번째"
+      "첫 번째"
     ],
     "setup": true,
     "team": "demon",
@@ -3006,7 +3006,7 @@
     "otherNight": 7,
     "otherNightReminder": "도둑이 참가자 1명을 선택합니다. :reminder:",
     "reminders": [
-      "음수표"
+      "음수 표"
     ],
     "special": [
       {
@@ -3224,7 +3224,7 @@
       "https://botc.app/assets/gnome_e-DTU6TQnj.webp"
     ],
     "team": "traveller",
-    "ability": "게임 시작 시, 모든 참가자는 당신과 같은 팀에 속한 참가자 1명을 알게 됩니다 그를 지명한 참가자를 죽일 수 있습니다.",
+    "ability": "모든 참가자는 게임 시작 시, 당신과 같은 팀에 속한 참가자 1명을 알게 됩니다. 그를 지명한 참가자를 죽일 수 있습니다.",
     "reminders": [
       "짝궁"
     ],

@@ -294,7 +294,7 @@
       "https://botc.app/assets/recluse_g-DxMFqO0r.webp",
       "https://botc.app/assets/recluse_e-BUtHsTp3.webp"
     ],
-    "ability": "당신은 악한 팀 소속의 하수인 또는 악마로 위장될 수도 있습니다(사망한 상태에서도).",
+    "ability": "당신은 악한 팀 소속의 하수인 또는 악마로 위장될 수도 있습니다(사망한 상태더라도).",
     "team": "outsider",
     "jinxes": [
       {
@@ -315,7 +315,7 @@
       "https://botc.app/assets/politician_g-CXCSDrvE.webp",
       "https://botc.app/assets/politician_e-CRiP_Thj.webp"
     ],
-    "ability": "당신이 속한 팀의 패배에 가장 크게 기여했다면, 팀을 바꾸고 승리합니다(사망한 상태라 하더라도).",
+    "ability": "당신이 속한 팀의 패배에 가장 크게 기여했다면, 팀을 바꾸고 승리합니다(사망한 상태더라도).",
     "team": "outsider",
     "flavor": "좋은 질문 주셔서 참으로 감사합니다. 정말입니다. 하지만 제가 보기에 여기서 질문의 진짜 의도는 말이죠..."
   },
@@ -446,7 +446,7 @@
       "https://botc.app/assets/vigormortis_e-0VJIslwJ.webp",
       "https://botc.app/assets/vigormortis_g-DP1UY2Jk.webp"
     ],
-    "ability": "매일 밤*, 참가자 1명을 선택합니다: 그는 사망합니다. 당신이 죽인 하수인은 능력을 유지하며, 그와 가까운 양쪽 이웃 주민 중 1명이 중독됩니다. [외지인 -1명]",
+    "ability": "매일 밤*, 참가자 1명을 선택합니다: 그는 사망합니다. 당신이 죽인 하수인은 능력을 유지하며, 그의 이웃 주민 중 1명이 중독됩니다. [외지인 -1명]",
     "otherNight": 48,
     "otherNightReminder": "비고르모르티스가 참가자 1명을 선택합니다. :reminder: 그가 하수인이면, 이웃 주민 1명을 중독시킵니다. :reminder: :reminder:",
     "reminders": [
