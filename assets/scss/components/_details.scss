@@ -73,6 +73,24 @@
 }
 
 // 시나리오 선택 다이얼로그의 카테고리 드롭다운 (작업 12)
+.edition-search {
+    position: relative;
+    margin-bottom: 0.5em;
+}
+
+.edition-search__input {
+    width: 100%;
+    padding-right: 2.2em;
+}
+
+.edition-search__icon {
+    position: absolute;
+    right: 0.6em;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
 .edition-group {
     margin-bottom: 0.5em;
     border: 0.1em solid rgba(0, 0, 0, 0.2);

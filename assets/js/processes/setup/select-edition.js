@@ -524,6 +524,8 @@ function renderSheets() {
                     const authorHTML = sheet.author ? " by " + escapeHtml(sheet.author) : "";
 
                     const li = document.createElement("li");
+                    // 검색용 글: 이름·제작자·키워드(manifest 의 keywords 배열, 공식은 OFFICIAL_SHEETS).
+                    li.dataset.search = normaliseSearch([sheet.name, sheet.author].concat(sheet.keywords || []).join(" "));
                     li.innerHTML = (
                         '<label for="' + id + '" class="radio">'
                         + '<span class="radio__wrapper">'
@@ -549,6 +551,64 @@ function renderSheets() {
 }
 
 renderSheets();
+
+// 시트 검색 — 띄어쓰기·대소문자를 무시하고 이름·제작자·키워드에 들어 있으면 보여 준다.
+function normaliseSearch(text) {
+    return String(text || "").toLowerCase().replace(/\s+/g, "");
+}
+
+const searchInput = lookupOne("#edition-search");
+const searchEmpty = lookupOne("#edition-search-empty");
+const sheetGroups = lookup(".edition-group", form).filter((group) => group.querySelector(".js--edition-list"));
+
+searchInput.addEventListener("keydown", (event) => {
+
+    // 검색 칸에서 Enter 를 눌러도 시트 선택이 제출되지 않게 한다.
+    if (event.key === "Enter") {
+        event.preventDefault();
+    }
+
+});
+
+searchInput.addEventListener("input", () => {
+
+    const query = normaliseSearch(searchInput.value);
+    let found = 0;
+
+    sheetGroups.forEach((group) => {
+
+        // 검색을 시작할 때 펼침 상태를 기억해 두었다가 검색 칸을 비우면 되돌린다.
+        if (query && group.dataset.openBefore === undefined) {
+            group.dataset.openBefore = group.open ? "1" : "";
+        }
+
+        const items = lookup("li[data-search]", group);
+        let matches = 0;
+
+        items.forEach((item) => {
+
+            const match = !query || item.dataset.search.includes(query);
+
+            item.hidden = !match;
+            matches += match ? 1 : 0;
+
+        });
+
+        group.hidden = Boolean(query) && !matches;
+        found += matches;
+
+        if (query) {
+            group.open = matches > 0;
+        } else if (group.dataset.openBefore !== undefined) {
+            group.open = group.dataset.openBefore === "1";
+            delete group.dataset.openBefore;
+        }
+
+    });
+
+    searchEmpty.hidden = !query || found > 0;
+
+});
 
 customInputs.forEach((input) => {
 

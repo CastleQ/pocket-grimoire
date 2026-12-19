@@ -10,6 +10,12 @@
 
     <form id="select-edition-form" enctype="multipart/form-data">
 
+        <p class="edition-search">
+            <input type="search" id="edition-search" class="input edition-search__input" placeholder="검색 (시트 이름·제작자·키워드)" aria-label="시트 검색" autocomplete="off" data-no-store>
+            <span class="edition-search__icon" aria-hidden="true">🔎</span>
+        </p>
+        <p class="edition-group__empty" id="edition-search-empty" hidden>찾는 시트가 없습니다.</p>
+
         <details class="edition-group" open>
             <summary class="edition-group__summary">공식 시트</summary>
             <ul class="no-list edition-group__list js--edition-list" data-category="official">
