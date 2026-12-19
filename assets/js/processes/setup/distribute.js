@@ -313,8 +313,13 @@ function runDistribute(characters, storytellerName) {
                     logo = "";
                 }
                 // shortcut: 커스텀 시트 여럿이 쓰는 완전 투명 빈 로고(imgur yIFrcQd)는 빈칸만 생겨 뺀다. 다른 빈 로고가 늘면 목록으로.
-                if (/^(tb|bmr|snv)$/.test(logo) || (/^https:\/\/\S+$/.test(logo) && logo.length <= 300 && logo.indexOf("yIFrcQd") === -1)) {
-                    link += "&logo=" + encodeURIComponent(logo);
+                // 링크 안에 다른 주소(https%3A%2F%2F…)가 통째로 들어 있으면 카카오톡이 미리보기를 만들지 않았다(2026-12-19).
+                // → PG+ 안의 판 로고(guide/img/logo_<이름>.webp)는 이름만, 바깥 로고는 base64url 로 감춰 싣는다(claim.html 이 되돌림).
+                var ownLogo = /^https:\/\/castleq\.github\.io\/pocket-grimoire\/guide\/img\/logo_([a-z0-9_-]{1,40})\.webp$/.exec(logo);
+                if (/^(tb|bmr|snv)$/.test(logo) || ownLogo) {
+                    link += "&logo=" + (ownLogo ? ownLogo[1] : logo);
+                } else if (/^https:\/\/[\x21-\x7e]+$/.test(logo) && logo.length <= 300 && logo.indexOf("yIFrcQd") === -1) {
+                    link += "&logo64=" + window.btoa(logo).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
                 }
                 return navigator.clipboard.writeText(link).then(function () {
                     window.alert(

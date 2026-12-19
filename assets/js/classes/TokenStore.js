@@ -1,5 +1,6 @@
 import CharacterToken from "./CharacterToken.js";
 import ReminderToken from "./ReminderToken.js";
+import { IS_PLAY_MODE } from "../utils/play-mode.js";
 import Jinx from "./Jinx.js";
 import {
     defer
@@ -144,6 +145,13 @@ export default class TokenStore {
             (reminder) => !reminder.data.isCustom
         );
         ReminderToken.addGlobal(customReminder);
+
+        // 참가자용 마도서에는 기본 알림 "지명함"도 둔다(위 filter 가 isCustom 을 함께 지우므로 다시 넣음).
+        if (IS_PLAY_MODE) {
+            const nominateReminder = ReminderToken.createNominate();
+            this.reminders[nominateReminder.getId()] = nominateReminder;
+            ReminderToken.addGlobal(nominateReminder);
+        }
 
         /**
          * A collection of all jinxes.

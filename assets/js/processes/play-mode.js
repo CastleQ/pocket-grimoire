@@ -21,6 +21,7 @@ import {
     storeSheetPayload
 } from "./setup/character-sheet.js";
 import {
+    lookup,
     lookupOne
 } from "../utils/elements.js";
 import {
@@ -55,15 +56,91 @@ function showStatus(message) {
 
 }
 
+// 판(마도서)을 쓰는 사람 화면 한 칸에 꽉 차게 맞춘다(폭 = 화면 폭, 높이 = 화면 높이). 여백을 남기지 않으려고
+// 이야기꾼 판 비율은 버린다 — 자리는 "판 안 몇 % 지점"이라 비율이 달라도 둘레 배치는 유지된다(타원이 될 수 있음).
+// 토큰 크기는 화면 폭이 아니라 판 크기로만 정한다(--play-token, _play-mode.scss).
+// 판 크기 조절 손잡이는 _play-mode.scss 에서 없앴다.
+//
+// ⚠️ 화면이 바뀌면 브라우저가 판 폭을 먼저 바꿔 버리므로, "바뀌기 전 판 크기"는 재지 말고 지난번 맞춘 값을 쓴다.
+// 그걸 재서 쓰던 첫 판은 화면이 늘었다 줄 때마다 토큰이 한쪽 끝에 몰려 배치가 무너졌다(2026-12-19).
+let lastPad = null;
+let lastViewportWidth = 0;
+
+// 캐릭터 토큰 폭: 판의 짧은 변 1/6쯤(작은 판은 1/5, 70px 까지), 최대 150px.
+function setTokenSize(padElement, width, height) {
+    const side = Math.min(width, height);
+    padElement.style.setProperty("--play-token", Math.min(150, Math.max(side / 6, Math.min(70, side / 5))) + "px");
+}
+// 다시 연 마도서는 store.js 가 저장된 판·토큰을 되살린 뒤에야 맞춘다(그 전에 맞추면 되살린 자리가 옛 판 기준으로 남음).
+let canFit = PLAY_IS_NEW;
+
+function fitPadToScreen() {
+
+    const padElement = lookupOne(".js--pad");
+    const pad = padElement.pad;
+    const measured = padElement.getBoundingClientRect();
+
+    // 펼쳐지지 않은 마도서(크기 0)는 건드리지 않는다.
+    if (!canFit || !measured.width) {
+        return;
+    }
+
+    const old = lastPad || measured;
+
+    // 처음 맞출 때(되살린 판 포함)는 토큰이 아직 기본 크기라, 그 판에 맞던 크기로 먼저 돌려놓고 자리를 잰다.
+    if (!lastPad) {
+        setTokenSize(padElement, measured.width, measured.height);
+    }
+
+    // 옮기기 전 자리를 % 로 적어 둔다(토큰마다 크기가 달라 토큰 크기를 뺀 범위로 잰다).
+    const tokens = lookup(".token--movable", padElement).map((token) => {
+        const { x, y, z } = pad.getTokenPosition(token);
+        const box = token.getBoundingClientRect();
+        return {
+            token,
+            z,
+            fx: x / Math.max(1, old.width - box.width),
+            fy: y / Math.max(1, old.height - box.height)
+        };
+    });
+
+    const height = Math.max(200, window.innerHeight - 16);
+
+    padElement.style.height = height + "px";
+
+    const { width } = padElement.getBoundingClientRect();
+    setTokenSize(padElement, width, height);
+    pad.updateDimensions();
+
+    const clamp01 = (value) => Math.min(1, Math.max(0, value || 0));
+
+    tokens.forEach(({ token, z, fx, fy }) => {
+        const box = token.getBoundingClientRect();
+        pad.moveToken(
+            token,
+            clamp01(fx) * Math.max(0, width - box.width),
+            clamp01(fy) * Math.max(0, height - box.height),
+            z
+        );
+    });
+
+    lastPad = { width, height };
+    lastViewportWidth = window.innerWidth;
+
+}
+
 function placeSeats(tokenStore) {
 
     const grimoire = lookupOne("#grimoire");
-    const padElement = lookupOne(".js--pad");
-    const pad = padElement.pad;
+    const pad = lookupOne(".js--pad").pad;
 
     grimoire.open = true;
+    fitPadToScreen();
 
-    const seats = PLAY_SEATS.seats.map(([name, x, y]) => {
+    const { width, height } = pad.getPadDimensions();
+    const size = pad.getTokenDimensions();
+
+    PLAY_SEATS.seats.forEach(([name, x, y]) => {
 
         const { token, character } = pad.addCharacter(tokenStore.getEmptyCharacter());
 
@@ -71,56 +148,67 @@ function placeSeats(tokenStore) {
             pad.setPlayerName(character, name);
         }
 
-        return { token, x, y, zIndex: pad.tokens.advanceZIndex() };
-
-    });
-
-    // 판 높이와 접시 자리를 지금 판 폭에 맞춘다.
-    function layout() {
-
-        if (PLAY_SEATS.ratio) {
-
-            const height = Math.round(padElement.getBoundingClientRect().width * PLAY_SEATS.ratio) + "px";
-
-            padElement.style.height = height;
-            gameObserver.trigger("pad-height-change", { height });
-
-        }
-
-        const { width, height } = pad.getPadDimensions();
-        const size = pad.getTokenDimensions();
-
-        seats.forEach(({ token, x, y, zIndex }) => pad.moveToken(
+        pad.moveToken(
             token,
             x * Math.max(0, width - size.width),
             y * Math.max(0, height - size.height),
-            zIndex
-        ));
+            pad.tokens.advanceZIndex()
+        );
 
-    }
+    });
 
-    layout();
+}
 
-    // 웨일 "모바일 창" 등은 넓은 폭으로 열었다가 곧 줄어든다 → 그때 접시가 판 밖으로 나갔다.
-    // 참가자가 판을 처음 만지기 전까지는 폭이 바뀌면 다시 맞춘다(직접 옮긴 자리는 지킨다).
-    let lastWidth = pad.getPadDimensions().width;
-    const onResize = () => {
+// 토큰 크기가 바뀌면(크기 막대·이름 변경·캐릭터 교체 등) 판 밖으로 삐져나갈 수 있어 다시 판 안으로 넣는다.
+function keepAllInside() {
 
-        const { width } = pad.getPadDimensions();
+    const padElement = lookupOne(".js--pad");
+    const pad = padElement.pad;
 
-        if (width && width !== lastWidth) {
-            lastWidth = width;
-            layout();
+    lookup(".token--movable", padElement).forEach((token) => {
+        const { x, y, z } = pad.getTokenPosition(token);
+        const { left, top } = pad.tokens.keepInside(token, x, y);
+        if (Math.abs(left - x) > 0.5 || Math.abs(top - y) > 0.5) {
+            pad.moveToken(token, left, top, z);
+        }
+    });
+
+}
+
+if (IS_PLAY_MODE) {
+
+    // 캐릭터 고르기 목록 맨 끝에 빈 접시(잘못 짐작해 올린 캐릭터를 다시 "모름"으로 되돌리게, 2026-12-19).
+    // 목록은 grimoire/general.js 가 시트를 고를 때마다 새로 만든다 → 그 다음에 끼워 넣는다.
+    gameObserver.on("characters-selected", () => TokenStore.ready((tokenStore) => {
+        lookupOne("#character-list__list").append(tokenStore.getEmptyCharacter().drawList());
+    }));
+
+    // 어떤 경우에도 토큰이 판 밖으로 나가지 않게 한다(classes/Tokens.js keepInside).
+    // 다시 연 마도서는 판 높이가 되살아나기 전에 토큰부터 놓이므로, 되살린 뒤에 켠다(아래 canFit 과 함께).
+    lookupOne(".js--pad").pad.tokens.insideOnly = PLAY_IS_NEW;
+    ["#token-size", "#reminder-size"].forEach((selector) => lookupOne(selector).addEventListener("input", keepAllInside));
+    // 메뉴·창에서 무언가를 누른 뒤(그 일이 끝난 다음 차례에) 한 번 점검한다.
+    document.addEventListener("click", () => window.setTimeout(keepAllInside));
+
+    // 웨일 "모바일 창"·화면 돌리기 등으로 화면 폭이 바뀔 때만 다시 맞춘다.
+    // 높이만 바뀌는 경우(스크롤할 때 주소창이 숨고 나타남, 화면 자판)는 무시한다 — 판이 제멋대로 커졌다 작아졌다 했다(2026-12-19).
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth !== lastViewportWidth) {
+            fitPadToScreen();
         }
 
-    };
-    const stop = () => {
-        window.removeEventListener("resize", onResize);
-        padElement.removeEventListener("pointerdown", stop);
-    };
+    });
+    lookupOne("#grimoire").addEventListener("toggle", fitPadToScreen);
 
-    window.addEventListener("resize", onResize);
-    padElement.addEventListener("pointerdown", stop);
+    // 다시 연 마도서: store.js 가 저장된 판을 되살린 뒤에 맞춘다.
+    if (!PLAY_IS_NEW) {
+        TokenStore.ready(() => window.setTimeout(() => {
+            canFit = true;
+            lookupOne(".js--pad").pad.tokens.insideOnly = true;
+            fitPadToScreen();
+        }));
+    }
 
 }
 

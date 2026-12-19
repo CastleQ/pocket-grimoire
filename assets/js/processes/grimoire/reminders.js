@@ -139,6 +139,9 @@ TokenStore.ready((tokenStore) => {
     const customEdit = lookupOneCached("#reminder-custom-edit");
     const customText = lookupOne("#reminder-custom-text");
     const customDone = lookupOneCached("#reminder-custom-done-wrapper");
+    const nominateEdit = lookupOneCached("#reminder-nominate-edit");
+    const nominateDay = lookupOne("#reminder-nominate-day");
+    const nominateOrder = lookupOne("#reminder-nominate-order");
 
     // 리마인더 확인/편집창을 채워서 연다. 새로 추가한 직후에도, 판에 이미 놓인
     // 토큰을 클릭했을 때도 이 함수 하나로 처리한다.
@@ -152,16 +155,26 @@ TokenStore.ready((tokenStore) => {
 
         // 커스텀 알림이면 텍스트 편집창(및 [확인] 버튼)을 열고 현재 내용을 채운다.
         const isCustom = Boolean(reminder && reminder.data && reminder.data.isCustom);
-        customEdit.hidden = !isCustom;
+        // 지명함은 글 대신 드롭다운 두 개(n낮 N번째)로 고른다.
+        const isNominate = isCustom && Boolean(reminder.data.isNominate);
+        customEdit.hidden = !isCustom || isNominate;
+        nominateEdit.hidden = !isNominate;
         customDone.hidden = !isCustom;
-        if (isCustom) {
+        if (isNominate) {
+            const [, day = "1", order = "1"] = (/^(\d+)낮 (\d+)번째$/).exec(reminder.data.text || "") || [];
+            nominateDay.value = day;
+            nominateOrder.value = order;
+            if (!reminder.data.text) {
+                setNominateText();
+            }
+        } else if (isCustom) {
             customText.value = reminder.data.text || "";
         }
 
         // 커스텀 알림은 이 창을 플레이어에게 그대로 보여 주기도 하므로(비밀 문구 등)
         // 뒤의 마도서가 비치지 않게 배경을 가린다. 일반 알림은 지금처럼 흐리게.
-        reminderDialog.dialog.classList.toggle("dialog--hide-background", isCustom);
-        reminderDialog.dialog.classList.toggle("dialog--blur-background", !isCustom);
+        reminderDialog.dialog.classList.toggle("dialog--hide-background", isCustom && !isNominate);
+        reminderDialog.dialog.classList.toggle("dialog--blur-background", !isCustom || isNominate);
 
         reminderDialog.show();
 
@@ -219,6 +232,24 @@ TokenStore.ready((tokenStore) => {
 
     });
 
+    // 지명함: 드롭다운을 바꿀 때마다 토큰 글("2낮 3번째")을 바꾸고 저장한다.
+    function setNominateText() {
+
+        const token = lookupOne(reminderHolder.dataset.token);
+        const reminder = token && pad.getReminderByToken(token);
+
+        if (!reminder || !reminder.data.isNominate) {
+            return;
+        }
+
+        pad.setReminderText(reminder, nominateDay.value + "낮 " + nominateOrder.value + "번째");
+        empty(reminderHolder).append(reminder.drawToken());
+
+    }
+
+    nominateDay.addEventListener("change", setNominateText);
+    nominateOrder.addEventListener("change", setNominateText);
+
     // Remove a reminder when its "remove" button is clicked.
     lookupOne("#reminder-remove").addEventListener("click", () => {
 
@@ -229,7 +260,7 @@ TokenStore.ready((tokenStore) => {
         }
 
         const reminder = pad.getReminderByToken(token);
-        const isCustom = Boolean(reminder && reminder.data && reminder.data.isCustom);
+        const isCustom = Boolean(reminder && reminder.data && reminder.data.isCustom && !reminder.data.isNominate);
 
         if (isCustom && !window.confirm("커스텀 토큰을 정말로 제거하시겠습니까?")) {
             return;

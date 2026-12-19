@@ -274,6 +274,11 @@
     display: flex;
 }
 
+// 지명함(참가자용 마도서): "지명함" 아래 줄에 "2낮 3번째"
+.reminder.is-nominate .reminder__custom {
+    white-space: pre-line;
+}
+
 // 커스텀 알림 편집용 textarea (#reminder-show 다이얼로그)
 .reminder-custom-text {
     width: 100%;

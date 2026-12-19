@@ -425,6 +425,37 @@ export default class Tokens {
     }
 
     /**
+     * 참가자용 마도서(processes/play-mode.js 가 insideOnly 를 켬)에서는 어떤 경우에도 토큰이 판 밖으로
+     * 나가지 않게 자리를 붙잡는다. 토큰 상자 밖으로 삐져나오는 이름표·글자까지 포함한 크기로 잰다.
+     *
+     * @param  {Element} element
+     * @param  {Number} left
+     * @param  {Number} top
+     * @return {{left: Number, top: Number}}
+     */
+    keepInside(element, left, top) {
+
+        if (!this.insideOnly) {
+            return { left, top };
+        }
+
+        const box = element.getBoundingClientRect();
+        const parts = [box, ...Array.from(element.querySelectorAll("*"), (part) => part.getBoundingClientRect())]
+            .filter(({ width, height }) => width && height);
+        const minLeft = Math.min(...parts.map((part) => part.left));
+        const minTop = Math.min(...parts.map((part) => part.top));
+        const fullWidth = Math.max(...parts.map((part) => part.right)) - minLeft;
+        const fullHeight = Math.max(...parts.map((part) => part.bottom)) - minTop;
+        const before = { x: box.left - minLeft, y: box.top - minTop };
+
+        return {
+            left: clamp(before.x, Number(left) || 0, Math.max(before.x, this.pad.clientWidth - fullWidth + before.x)),
+            top: clamp(before.y, Number(top) || 0, Math.max(before.y, this.pad.clientHeight - fullHeight + before.y))
+        };
+
+    }
+
+    /**
      * Moves the given token element to the co-ordinates given.
      *
      * @param {Element} element
@@ -438,6 +469,8 @@ export default class Tokens {
      *        {@link Tokens#zIndex}.
      */
     moveTo(element, left, top, zIndex) {
+
+        ({ left, top } = this.keepInside(element, left, top));
 
         element.style.setProperty("--left", left);
         element.style.setProperty("--top", top);
