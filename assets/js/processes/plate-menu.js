@@ -15,13 +15,15 @@ const tokenObserver = Observer.create("token");
 
 const EDGE = 8; // 화면 가장자리 여유(px)
 
-// 메뉴 항목(CastleQ가 정한 순서, 2026-12-08). 유령투표는 사망한 접시에만 나온다.
+// 메뉴 항목(CastleQ가 정한 순서, 2026-12-08·12-19). 유령투표는 사망한 접시에만 나온다.
 function menuItems(character) {
 
     const dead = character.getIsDead();
 
     return [
         { label: "캐릭터 변경", run: () => pressButton("#character-replace") },
+        // 캐릭터가 올라간 접시만: 토큰 크게 보여주기(2026-12-19 되살림)
+        !character.isEmpty() && { label: "자세히 보기", run: () => pressButton("#character-show-big") },
         { label: "사망표시", run: (token) => toggleDead(token, character) },
         { label: "선/악 변경", run: () => pressButton("#character-image-toggle") },
         dead && {

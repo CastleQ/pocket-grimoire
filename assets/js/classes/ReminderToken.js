@@ -70,6 +70,25 @@ export default class ReminderToken extends Token {
     }
 
     /**
+     * 참가자용 마도서의 기본 알림 "지명함". 커스텀 알림처럼 글(예: "2낮 3번째")을 저장하지만
+     * 글은 직접 쓰지 않고 창의 드롭다운 두 개로 고른다(processes/grimoire/reminders.js).
+     *
+     * @return {ReminderToken}
+     */
+    static createNominate() {
+        return new this({
+            id: "nominate:0",
+            characterId: "nominate",
+            characterName: "지명함",
+            text: "",
+            image: "",
+            isGlobal: true,
+            isCustom: true,
+            isNominate: true
+        });
+    }
+
+    /**
      * @inheritDoc
      */
     processData(data) {
@@ -85,6 +104,7 @@ export default class ReminderToken extends Token {
             characterName: "",
             isGlobal: false,
             isCustom: false,
+            isNominate: false,
             ...data
         };
 
@@ -114,12 +134,17 @@ export default class ReminderToken extends Token {
             text,
             characterName,
             isCustom,
+            isNominate,
             team
         } = this.data;
         // image가 선/악 배열이면 기본색([0])을 사용한다.
         const src = Array.isArray(image) ? (image[0] || "") : (image || "");
         // 커스텀 알림: 내용이 비어 있으면 "커스텀 알림" 라벨을 대신 보여준다.
-        const customLabel = (text && text.trim()) ? text : "커스텀 알림";
+        const customLabel = (
+            isNominate
+            ? "지명함" + (text ? "\n" + text : "")
+            : ((text && text.trim()) ? text : "커스텀 알림")
+        );
         // 커스텀은 이미지가 없다. 빈 src("")는 레이아웃 박스를 만들지 못해 목록에서
         // 토큰이 작아지므로, 투명 1x1 이미지를 넣어 다른 리마인더와 같은 크기를 확보한다.
         const TRANSPARENT_PIXEL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
@@ -143,6 +168,7 @@ export default class ReminderToken extends Token {
                 const root = element.closest(".reminder");
                 if (root) {
                     root.classList.toggle("is-custom", Boolean(isCustom));
+                    root.classList.toggle("is-nominate", Boolean(isNominate));
                 }
             }
         });

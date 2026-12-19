@@ -25,6 +25,31 @@
         }
     }
 
+    // 판은 화면에 맞춰 자동으로 크기가 정해진다(processes/play-mode.js) → 늘이기 손잡이 없앰, 가운데 정렬.
+    .js--pad {
+        margin-inline: auto;
+        resize: none;
+    }
+
+    .pad-wrapper__icon {
+        display: none;
+    }
+
+    // 죽은 참가자의 캐릭터도 계속 봐야 하므로(CastleQ 2026-12-19): 흑백으로 바꾸지 않고, 수의는 절반 크기로.
+    .character.is-dead {
+        filter: none;
+    }
+
+    .character__shroud {
+        --background-width: calc(37.5% * (233 / 419));
+        background-image:
+            url("../../img/token/shroud.webp"),
+            linear-gradient(to bottom, #555 28.5%, transparent 28.5%);
+        background-size:
+            auto 37.5%,
+            var(--background-width) auto;
+    }
+
     // 이야기꾼 전용 메뉴는 숨긴다(시트 고르기·나눠주기·정보 토큰·노트·속임수 등).
     .play-hide,
     #info-tokens,

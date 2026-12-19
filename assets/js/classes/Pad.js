@@ -941,6 +941,10 @@ export default class Pad {
         const scale = Number(
             window.getComputedStyle(token, null).getPropertyValue("--token-size")
             || 1
+        ) * Number(
+            // 참가자용 마도서는 판 크기에 맞춰 토큰을 줄인다(processes/play-mode.js).
+            window.getComputedStyle(token, null).getPropertyValue("--token-fit")
+            || 1
         );
         const tokenCharacter = token.querySelector(".js--character");
         const styles = window.getComputedStyle(tokenCharacter, null);

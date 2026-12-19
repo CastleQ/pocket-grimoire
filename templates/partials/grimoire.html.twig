@@ -240,6 +240,11 @@
     <p id="reminder-custom-edit" class="mt-4" hidden>
         <textarea id="reminder-custom-text" class="reminder-custom-text" rows="3" maxlength="100" placeholder="커스텀 알림 내용을 입력하세요 (최대 100자)"></textarea>
     </p>
+    {# 지명함(참가자용 마도서): 몇째 낮의 몇 번째 지명인지 고른다(grimoire/reminders.js) #}
+    <p id="reminder-nominate-edit" class="mt-4" hidden>
+        <select id="reminder-nominate-day" aria-label="낮">{% for n in 1..10 %}<option>{{ n }}</option>{% endfor %}</select> 낮
+        <select id="reminder-nominate-order" aria-label="번째">{% for n in 1..10 %}<option>{{ n }}</option>{% endfor %}</select> 번째
+    </p>
     <p id="reminder-show-orphan" class="mt-4" hidden><strong class="character-show__orphan">{{ 'grimoire.character_show.orphan'|trans }}</strong></p>
     <p id="reminder-custom-done-wrapper" class="mt-4" hidden><button type="button" class="button" id="reminder-custom-done">{{ 'grimoire.reminder_show.done'|trans }}</button></p>
     <p class="mt-4"><button type="button" class="button button--warning" id="reminder-remove">{{ 'grimoire.reminder_show.remove'|trans }}</button></p>
