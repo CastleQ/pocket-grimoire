@@ -881,12 +881,8 @@ function renderSummaryPage(payload, characters) {
         legendList.append(element("p", "sheet-summary__empty", "없음"));
     }
 
-    // 여행자 · 전설과 설화 — 특별 규칙만 있고 밀수업자 캐릭터가 없으면 밀수업자를 표시한다.
-    const others = legends.slice();
-
-    if (rules.length && !all.some((character) => normaliseId(character.id).replace(/\d+$/, "") === "bootlegger")) {
-        others.push({ id: "bootlegger", name: "밀주업자", team: "fabled" });
-    }
+    // 여행자 · 전설과 설화 — 특별 규칙은 위 칸에 따로 나오므로 밀주업자를 자동으로 붙이지 않는다(CastleQ 2026-12-19).
+    const others = legends;
 
     const recommend = element("div", "sheet-summary__recommend");
 
