@@ -56,58 +56,66 @@ function showStatus(message) {
 
 }
 
-// 판(마도서)을 쓰는 사람 화면 한 칸에 다 들어오게 맞춘다(세로/가로 비율은 이야기꾼 판 그대로).
-// 토큰도 판 폭에 맞춰 줄이고(--token-fit, _token.scss), 판이 바뀌면 놓인 토큰 자리도 같은 비율로 옮긴다.
+// 판(마도서)을 쓰는 사람 화면 한 칸에 꽉 차게 맞춘다(폭 = 화면 폭, 높이 = 화면 높이). 여백을 남기지 않으려고
+// 이야기꾼 판 비율은 버린다 — 자리는 "판 안 몇 % 지점"이라 비율이 달라도 둘레 배치는 유지된다(타원이 될 수 있음).
+// 토큰 크기는 화면 폭이 아니라 판 크기로만 정한다(--play-token, _play-mode.scss).
 // 판 크기 조절 손잡이는 _play-mode.scss 에서 없앴다.
-let padRatio = PLAY_SEATS.ratio;
+//
+// ⚠️ 화면이 바뀌면 브라우저가 판 폭을 먼저 바꿔 버리므로, "바뀌기 전 판 크기"는 재지 말고 지난번 맞춘 값을 쓴다.
+// 그걸 재서 쓰던 첫 판은 화면이 늘었다 줄 때마다 토큰이 한쪽 끝에 몰려 배치가 무너졌다(2026-12-19).
+let lastPad = null;
+// 다시 연 마도서는 store.js 가 저장된 판·토큰을 되살린 뒤에야 맞춘다(그 전에 맞추면 되살린 자리가 옛 판 기준으로 남음).
+let canFit = PLAY_IS_NEW;
 
 function fitPadToScreen() {
 
     const padElement = lookupOne(".js--pad");
     const pad = padElement.pad;
-    const old = pad.getPadDimensions();
-    const room = padElement.parentElement.clientWidth;
+    const measured = padElement.getBoundingClientRect();
 
     // 펼쳐지지 않은 마도서(크기 0)는 건드리지 않는다.
-    if (!old.width || !room) {
+    if (!canFit || !measured.width) {
         return;
     }
 
-    // 비율이 없는 옛 링크는 처음 열린 판 비율을 그대로 쓴다.
-    if (!padRatio) {
-        padRatio = old.height / old.width;
-    }
+    const old = lastPad || measured;
 
-    const width = Math.min(room, (window.innerHeight - 16) / padRatio);
-    const height = width * padRatio;
-    // 기본 토큰 폭(_token.scss: clamp(70px, 100vw / 6, 150px))에 견준 배율. 판 폭의 1/6쯤, 작은 판은 1/5까지.
-    const base = Math.min(150, Math.max(70, window.innerWidth / 6));
-    const target = Math.min(150, Math.max(width / 6, Math.min(70, width / 5)));
+    // 옮기기 전 자리를 % 로 적어 둔다(토큰마다 크기가 달라 토큰 크기를 뺀 범위로 잰다).
+    const tokens = lookup(".token--movable", padElement).map((token) => {
+        const { x, y, z } = pad.getTokenPosition(token);
+        const box = token.getBoundingClientRect();
+        return {
+            token,
+            z,
+            fx: x / Math.max(1, old.width - box.width),
+            fy: y / Math.max(1, old.height - box.height)
+        };
+    });
 
-    padElement.style.width = width < room ? width + "px" : "";
+    const height = Math.max(200, window.innerHeight - 16);
+
     padElement.style.height = height + "px";
-    padElement.style.setProperty("--token-fit", target / base);
+
+    const { width } = padElement.getBoundingClientRect();
+    // 캐릭터 토큰 폭: 판의 짧은 변 1/6쯤(작은 판은 1/5, 70px 까지), 최대 150px.
+    const side = Math.min(width, height);
+
+    padElement.style.setProperty("--play-token", Math.min(150, Math.max(side / 6, Math.min(70, side / 5))) + "px");
     pad.updateDimensions();
 
-    // 판은 늘 "폭 × 비율 = 높이"라 높이만 견주면 된다(되살릴 때 폭은 저장돼 있지 않고 높이만 있음).
-    const scale = height / old.height;
+    const clamp01 = (value) => Math.min(1, Math.max(0, value || 0));
 
-    if (Math.abs(scale - 1) > 0.001) {
+    tokens.forEach(({ token, z, fx, fy }) => {
+        const box = token.getBoundingClientRect();
+        pad.moveToken(
+            token,
+            clamp01(fx) * Math.max(0, width - box.width),
+            clamp01(fy) * Math.max(0, height - box.height),
+            z
+        );
+    });
 
-        // 작은 판에서는 토큰이 판보다 덜 줄어들므로 판 밖으로 나가지 않게 붙잡는다.
-        const size = pad.getTokenDimensions();
-
-        lookup(".token--movable", padElement).forEach((token) => {
-            const { x, y, z } = pad.getTokenPosition(token);
-            pad.moveToken(
-                token,
-                Math.min(x * scale, Math.max(0, width - size.width)),
-                Math.min(y * scale, Math.max(0, height - size.height)),
-                z
-            );
-        });
-
-    }
+    lastPad = { width, height };
 
 }
 
@@ -143,7 +151,7 @@ function placeSeats(tokenStore) {
 
 if (IS_PLAY_MODE) {
 
-    // 웨일 "모바일 창"·화면 돌리기 등으로 폭이 바뀌면 다시 맞춘다.
+    // 웨일 "모바일 창"·화면 돌리기 등으로 크기가 바뀌면 다시 맞춘다.
     // 글자를 치는 중(화면 자판이 높이를 줄임)에는 맞추지 않는다.
     window.addEventListener("resize", () => {
 
@@ -158,7 +166,10 @@ if (IS_PLAY_MODE) {
 
     // 다시 연 마도서: store.js 가 저장된 판을 되살린 뒤에 맞춘다.
     if (!PLAY_IS_NEW) {
-        TokenStore.ready(() => window.setTimeout(fitPadToScreen));
+        TokenStore.ready(() => window.setTimeout(() => {
+            canFit = true;
+            fitPadToScreen();
+        }));
     }
 
 }

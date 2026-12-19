@@ -25,10 +25,18 @@
         }
     }
 
-    // 판은 화면에 맞춰 자동으로 크기가 정해진다(processes/play-mode.js) → 늘이기 손잡이 없앰, 가운데 정렬.
+    // 판은 화면에 맞춰 자동으로 크기가 정해진다(processes/play-mode.js) → 늘이기 손잡이 없앰.
     .js--pad {
-        margin-inline: auto;
         resize: none;
+
+        // 토큰 크기는 판 크기로 정한다(processes/play-mode.js 가 --play-token 을 넣음). 알림은 원래 비율(약 0.8배).
+        .token[data-token="character"] {
+            width: var(--play-token, 70px);
+        }
+
+        .token[data-token="reminder"] {
+            width: calc(var(--play-token, 70px) * 0.8);
+        }
     }
 
     .pad-wrapper__icon {
