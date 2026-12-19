@@ -65,6 +65,7 @@ cp public/guide.html docs/guide.html
 rm -rf docs/guide && cp -r public/guide docs/guide
 node tools/build-flavors.js
 rm -rf docs/scripts && cp -r public/scripts docs/scripts
+node tools/build-sheet-search.js || { echo "❌ 시트 검색 색인 생성 실패"; exit 1; }
 rm -rf docs/img && cp -r public/img docs/img
 touch docs/.nojekyll
 echo "   docs/build + claim.html + whale.html 복사 완료"

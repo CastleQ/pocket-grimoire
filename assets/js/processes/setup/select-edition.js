@@ -467,12 +467,12 @@ const scriptsBase = (typeof URLS !== "undefined" && URLS.scriptsBase) || "/scrip
 // file 이 있는 시트는 미출시 공식 시트(클로즈베타): public/scripts/ 의 JSON 으로 로드하고, 이름은 _meta.name 과 같아야 한다.
 // value 는 공유 링크 키(sheet-<value>.html, tools/build-sheet-og.js 와 두 곳 함께)라 바꾸지 않는다.
 export const OFFICIAL_SHEETS = [
-    { value: "tb", name: "Trouble Brewing(점철되는 혼란)" },
-    { value: "bmr", name: "Bad Moon Rising(피로 물든 달)" },
-    { value: "snv", name: "Sects and Violets(화단에 꽃피운 이단)" },
-    { value: "garden-of-sin", file: "garden-of-sin.json", name: "Garden of Sin(죄악의 정원)", preview: true, logoWidth: "11.2em" },
-    { value: "graveyard", file: "graveyard.json", name: "The Tomb(묘지)", preview: true, logoWidth: "11.2em" },
-    { value: "midnight-manor", file: "midnight-manor.json", name: "Midnight in the House of the Damned(저주받은 자들의 저택의 밤)", preview: true }
+    { value: "tb", name: "Trouble Brewing(점철되는 혼란)", keywords: ["TB", "트브", "기본판", "입문", "초보"] },
+    { value: "bmr", name: "Bad Moon Rising(피로 물든 달)", keywords: ["BMR", "피달"] },
+    { value: "snv", name: "Sects and Violets(화단에 꽃피운 이단)", keywords: ["SNV", "SV", "화꽃"] },
+    { value: "garden-of-sin", file: "garden-of-sin.json", name: "Garden of Sin(죄악의 정원)", preview: true, keywords: ["미출시", "베타"], logoWidth: "11.2em" },
+    { value: "graveyard", file: "graveyard.json", name: "The Tomb(묘지)", preview: true, keywords: ["미출시", "베타", "무덤"], logoWidth: "11.2em" },
+    { value: "midnight-manor", file: "midnight-manor.json", name: "Midnight in the House of the Damned(저주받은 자들의 저택의 밤)", preview: true, keywords: ["미출시", "베타", "저택"] }
 ];
 
 function escapeHtml(value) {
@@ -488,15 +488,19 @@ function escapeHtml(value) {
 // (플레이 횟수는 Supabase에서만 집계하며 화면에는 표시하지 않는다.)
 function renderSheets() {
 
-    fetch(scriptsBase + "manifest.json")
-        .then((response) => response.json())
-        .catch(() => ({}))
-        .then((manifest) => {
+    // 검색 색인(bake 가 시트 JSON 의 이름·제작자·캐릭터 이름으로 만듦)은 없어도 목록은 그린다.
+    const getJSON = (file) => fetch(scriptsBase + file).then((response) => response.json()).catch(() => ({}));
+
+    Promise.all([getJSON("manifest.json"), getJSON("search-index.json")])
+        .then(([manifest, searchIndex]) => {
 
             lookup(".js--edition-list", form).forEach((list) => {
 
                 const category = list.dataset.category;
                 const isOfficial = category === "official";
+                // 묶음 이름('인기 틴시빌 시트' 등)도 검색에 걸리게 한다. 틴시빌은 '소인원'으로도 찾는다.
+                const groupLabel = list.closest(".edition-group").querySelector("summary").textContent
+                    + (category === "teensyville" ? " 소인원 7인 미만" : "");
                 const sheets = isOfficial
                     ? OFFICIAL_SHEETS
                     : ((manifest && manifest[category]) || []);
@@ -524,8 +528,8 @@ function renderSheets() {
                     const authorHTML = sheet.author ? " by " + escapeHtml(sheet.author) : "";
 
                     const li = document.createElement("li");
-                    // 검색용 글: 이름·제작자·키워드(manifest 의 keywords 배열, 공식은 OFFICIAL_SHEETS).
-                    li.dataset.search = normaliseSearch([sheet.name, sheet.author].concat(sheet.keywords || []).join(" "));
+                    // 검색용 글: 이름·제작자·시트 속 캐릭터 이름(search-index)·키워드(manifest 의 keywords 배열, 공식은 OFFICIAL_SHEETS).
+                    li.dataset.search = normaliseSearch([sheet.name, sheet.author, groupLabel, searchIndex[sheet.file || sheet.value]].concat(sheet.keywords || []).join(" "));
                     li.innerHTML = (
                         '<label for="' + id + '" class="radio">'
                         + '<span class="radio__wrapper">'
