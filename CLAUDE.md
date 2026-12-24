@@ -121,6 +121,7 @@ DB 재구축 후 캐릭터 / 진크스 / 시나리오 수를 반드시 확인한
 
 **⑬ `guide/data/`·`img/official/` 위치를 바꾸면 캐릭터 도감 사이트가 깨진다**
 별도 사이트 `CastleQ/botc-wiki-ko`(캐릭터 도감)가 PG+ 배포본의 `/pocket-grimoire/guide/data/…`(roles·index·jinxes·chars)와 `/pocket-grimoire/img/official/<id>_0.webp`, `/pocket-grimoire/guide/img/…`를 **절대 경로로 직접 읽는다.** (`guide/img/logo_<판>.webp`는 PG+ 뽑기 화면 로고도 씀) 이 폴더·파일 이름·데이터 형식을 바꾸려면 도감 쪽도 함께 고친다.
+도감의 🔗 공유 링크(`#주소`)는 가이드 문서의 제목 글자·문단 앞 20글자·용어집 영어 이름·묶음 순서로 만들어진다 → `public/guide/data/pages/*.json` 등 가이드 번역을 고쳐 이것이 바뀌면 이미 퍼진 링크가 끊긴다. **고치기 전에 CastleQ에게 어떤 링크가 바뀌는지 알리고 물어본다**(2026-12-24).
 
 **⑭ Supabase 공개 키 권한을 좁히는 변경은 순서와 점검 범위를 지켜라 (실사용 중단 2회)**
 공개 키(anon) 권한을 줄이면 **이미 배포된 옛 앱**과 **그 표를 쓰는 DB 함수**가 함께 깨진다. 증상은 `permission denied for table …`(401, 42501) — 나눠주기 저장 실패, 플레이어 뽑기(claim) 실패로 나타났다.
