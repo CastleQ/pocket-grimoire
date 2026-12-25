@@ -1,4 +1,12 @@
 import { STORE_KEY } from "../utils/play-mode.js";
+import {
+    createHomebrewCharacters,
+    scriptsBase
+} from "./setup/select-edition.js";
+import {
+    canRefreshSheet,
+    getSavedSheetFile
+} from "../utils/saved-sheet.js";
 import Store from "../classes/Store.js";
 import Observer from "../classes/Observer.js";
 import TokenStore from "../classes/TokenStore.js";
@@ -39,7 +47,8 @@ gameObserver.on("characters-selected", ({ detail }) => {
             : character.getId()
         )),
         detail.game,
-        detail.meta
+        detail.meta,
+        detail.sheet
     );
     store.removeStaleInputs();
 
@@ -186,13 +195,38 @@ body.addEventListener("toggle", ({ target }) => {
 
 const storeData = store.read();
 
-TokenStore.ready((tokenStore) => {
+// 내장 시트는 저장할 때의 문구가 브라우저에 남으므로, 다시 열 때 최신 시트를 받아 바꾼다.
+// 못 받거나 3초가 넘으면 저장된 문구 그대로 연다.
+const sheetFile = getSavedSheetFile(storeData);
+const freshSheet = sheetFile
+    ? Promise.race([
+        fetch(scriptsBase + sheetFile, { cache: "no-cache" })
+            .then((response) => response.json())
+            .then((json) => (canRefreshSheet(storeData, json) ? json : null))
+            .catch(() => null),
+        new Promise((resolve) => window.setTimeout(() => resolve(null), 3000))
+    ])
+    : Promise.resolve(null);
+
+TokenStore.ready((tokenStore) => freshSheet.then((freshJson) => {
 
     // Re-select the characters.
 
     const info = storeData.characters;
 
-    if (info && info.characters && info.characters.length) {
+    if (freshJson) {
+
+        const { meta, characters } = createHomebrewCharacters(freshJson, tokenStore);
+
+        gameObserver.trigger("characters-selected", {
+            name: meta.name,
+            characters,
+            game: info.game,
+            meta,
+            sheet: sheetFile
+        });
+
+    } else if (info && info.characters && info.characters.length) {
 
         gameObserver.trigger("characters-selected", {
             name: info.name,
@@ -207,7 +241,8 @@ TokenStore.ready((tokenStore) => {
                 ))
                 .filter(Boolean),
             game: info.game,
-            meta: info.meta || null
+            meta: info.meta || null,
+            sheet: info.sheet
         });
 
     }
@@ -386,4 +421,4 @@ TokenStore.ready((tokenStore) => {
 
     });
 
-});
+}));

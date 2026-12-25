@@ -129,8 +129,12 @@ function autoAddFabled(characters) {
  * @param {String|null} [game=null]
  *        The ID of the homebrew script that was uploaded. This will be null for
  *        a game that only consists of recognised characters.
+ * @param {Object|null} [meta=null]
+ *        시트의 _meta.
+ * @param {String} [sheet=""]
+ *        내장 시트 파일 이름(다시 열 때 최신 문구로 갱신하는 데 쓴다). 내장 시트가 아니면 빈 문자열.
  */
-function announceScript(name, characters, game = null, meta = null) {
+function announceScript(name, characters, game = null, meta = null, sheet = "") {
 
     // 배포(캐릭터 배포) 시 games.script_name + 플레이 빈도에 쓰기 위해 현재 시트 이름 저장.
     try {
@@ -149,7 +153,8 @@ function announceScript(name, characters, game = null, meta = null) {
         name,
         characters,
         game,
-        meta
+        meta,
+        sheet
     });
     autoAddFabled(characters);
     Dialog.create(lookupOneCached("#edition-list")).hide();
@@ -306,6 +311,28 @@ function convertCharacterId(item) {
 }
 
 /**
+ * 홈브류가 든 시트 JSON 으로 캐릭터를 만든다. 공식 캐릭터는 앱의 정발 데이터를 쓴다.
+ *
+ * @param  {Array.<Object|String>} json
+ * @param  {TokenStore} store
+ * @return {{meta: Object, characters: Array.<CharacterToken>}}
+ */
+export function createHomebrewCharacters(json, store) {
+
+    const normalised = normaliseHomebrew(json);
+    const meta = extractMetaEntry(normalised);
+
+    return {
+        meta,
+        characters: normalised.map((item) => (
+            store.getOfficialCharacter(convertCharacterId(item))
+            || store.createCustomCharacter(item)
+        ))
+    };
+
+}
+
+/**
  * Processes the JSON to set up the game.
  *
  * @param  {Object} json
@@ -318,6 +345,8 @@ function convertCharacterId(item) {
  *         File input that uploads scripts.
  * @param  {TokenStore} json.store
  *         Store for any data.
+ * @param  {String} [json.sheet=""]
+ *         내장 시트 파일 이름.
  * @return {Promise}
  *         An empty, resolved Promise.
  */
@@ -326,7 +355,8 @@ function processJSON({
     json,
     input,
     store,
-    isCustom = false
+    isCustom = false,
+    sheet = ""
 }) {
 
     // N-1: 직접 입력(URL/파일/붙여넣기)된 시트는 불러오는 즉시 아카이브한다.
@@ -345,21 +375,11 @@ function processJSON({
 
     if (containsHomebrew(json)) {
 
-        const normalised = normaliseHomebrew(json);
-
         // 정적 호스팅(GitHub Pages): 서버 저장(homebrew POST)을 건너뛰고
         // 브라우저에서 커스텀 캐릭터를 바로 생성해 로드한다.
-        const homebrewMeta = extractMetaEntry(normalised);
+        const { meta: homebrewMeta, characters } = createHomebrewCharacters(json, store);
 
-        announceScript(
-            homebrewMeta.name || "",
-            normalised.map((item) => (
-                store.getOfficialCharacter(convertCharacterId(item))
-                || store.createCustomCharacter(item)
-            )),
-            null,
-            homebrewMeta
-        );
+        announceScript(homebrewMeta.name || "", characters, null, homebrewMeta, sheet);
 
         return Promise.resolve();
 
@@ -461,7 +481,7 @@ if (editionDirect && customRadio) {
 }
 
 // 내장 시나리오(커스텀/홈브류/틴시빌)를 매니페스트에서 읽어 드롭다운을 채운다.
-const scriptsBase = (typeof URLS !== "undefined" && URLS.scriptsBase) || "/scripts/";
+export const scriptsBase = (typeof URLS !== "undefined" && URLS.scriptsBase) || "/scripts/";
 
 // 공식 시트: 파일 없이 tb/bmr/snv 에디션으로 로드. 이름은 앱 표기와 동일하게 유지.
 // file 이 있는 시트는 미출시 공식 시트(클로즈베타): public/scripts/ 의 JSON 으로 로드하고, 이름은 _meta.name 과 같아야 한다.
@@ -757,7 +777,8 @@ form.addEventListener("submit", (e) => {
                         json,
                         input: null,
                         store: tokenStore,
-                        isCustom: false
+                        isCustom: false,
+                        sheet: file
                     }).then(() => {
 
                         setFormLoadingState(form, false);

@@ -227,11 +227,16 @@ export default class Store {
      * @param {String|null} game
      *        The ID of the homebrew game being used. This will be null for any
      *        game that only consists of recognised characters.
+     * @param {Object} [meta]
+     *        시트의 _meta.
+     * @param {String} [sheet]
+     *        내장 시트 파일 이름. 내장 시트가 아니면 빈 문자열.
      */
-    setCharacters(name, characters, game, meta) {
+    setCharacters(name, characters, game, meta, sheet) {
 
         const data = {
-            characters
+            characters,
+            sheet
         };
 
         if (name) {
