@@ -80,6 +80,7 @@ webpack 폴리필이 꺼져 있어 `regeneratorRuntime is not defined`로 즉사
 **③ 데이터를 바꾸면 VERSION을 올려라**
 `assets/js/constants/version.js`. 안 올리면 기존 사용자는 `Store.lookup`의 옛 데이터를 계속 쓴다.
 단, `public/scripts/`의 시트 JSON은 매번 새로 받아오므로 VERSION 인상 대상이 아니다.
+단, 고른 시트의 문구는 이용자 브라우저에 통째로 저장된다 → 다시 열 때 `store.js`가 최신 시트로 바꾼다(2026-12-25, 파일 지도 "내장 시트 자동 갱신"). **이미 만든 공유 링크와 열려 있는 시트 탭은 만든 때 문구 그대로다.** "앱과 시트 문구가 다르다"는 문의는 `git log -- public/scripts/<시트>.json`으로 문구가 바뀐 날부터 본다.
 
 **④ html2canvas는 외부 사이트 이미지를 촬영하지 못한다**
 `script.bloodontheclocktower.com`, `botc.app`은 CORS 헤더가 없어 저장 시 아이콘이 사라진다. `bloodstar.xyz`·`imgur`·`picui.cn`은 허용. 저장소 내장 아이콘은 항상 안전.
@@ -211,6 +212,7 @@ DB 재구축 후 캐릭터 / 진크스 / 시나리오 수를 반드시 확인한
 | 정발 번역 기준 | `tools/official-master.json` (공식 캐릭터의 단일 기준. 눈금 주의 — 함정 ⑪) |
 | 내장 시트 | `public/scripts/*.json` / `public/scripts/manifest.json` |
 | 시트 선택·`_meta` 처리 | `assets/js/processes/setup/select-edition.js` |
+| 내장 시트 자동 갱신 | `assets/js/utils/saved-sheet.js`(바꿔도 되는지 판단) + `processes/store.js`(받아서 바꿈). 저장 칸 `characters.sheet` = 내장 시트 파일 이름, 빈 문자열이면 직접 올린 시트·공식 3종이라 안 바꿈. 놓인 캐릭터가 새 시트에 없거나 알림 토큰 개수가 달라지거나 3초 안에 못 받으면 저장본 그대로. 고치면 `node tools/check-saved-sheet.js` |
 | 시나리오 선택 검색 | `select-edition.js`(`#edition-search`) — 이름·제작자·묶음 이름 + 시트 속 캐릭터 이름(bake가 `tools/build-sheet-search.js`로 `docs/scripts/search-index.json` 생성) + 손으로 고른 키워드(manifest 시트의 `keywords` 배열, 공식은 `OFFICIAL_SHEETS`의 `keywords`) — 공식 3종·도감에 있는 홈브류 판(로마·반지의 제왕·점소이)의 키워드는 도감 `botc-wiki-ko` `common.js`의 `EDITIONS`·`HOMEBREW` `keywords`에도 같게 적혀 있다(도감 검색의 판 로고 칸) → **바꾸면 두 곳 함께**(2026-12-25) |
 | 시트 공유 | `assets/js/processes/setup/sheet-share.js` — 내장 시트면 `sheet-<키>.html?s=번호`, 아니면 `sheet.html?s=번호` |
 | 시트 링크 미리보기 | `tools/build-sheet-og.js` — bake가 `docs/sheet-<키>.html`(오픈그래프 제목 `{시트 이름} - 캐릭터 시트`)을 굽는다. 키: 공식 `tb`·`bmr`·`snv`(`select-edition.js`의 `OFFICIAL_SHEETS`와 **두 곳 함께**), 그 밖은 manifest 파일 이름 |
