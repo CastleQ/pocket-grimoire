@@ -211,7 +211,7 @@ DB 재구축 후 캐릭터 / 진크스 / 시나리오 수를 반드시 확인한
 | 정발 번역 기준 | `tools/official-master.json` (공식 캐릭터의 단일 기준. 눈금 주의 — 함정 ⑪) |
 | 내장 시트 | `public/scripts/*.json` / `public/scripts/manifest.json` |
 | 시트 선택·`_meta` 처리 | `assets/js/processes/setup/select-edition.js` |
-| 시나리오 선택 검색 | `select-edition.js`(`#edition-search`) — 이름·제작자·묶음 이름 + 시트 속 캐릭터 이름(bake가 `tools/build-sheet-search.js`로 `docs/scripts/search-index.json` 생성) + 손으로 고른 키워드(manifest 시트의 `keywords` 배열, 공식은 `OFFICIAL_SHEETS`의 `keywords`) |
+| 시나리오 선택 검색 | `select-edition.js`(`#edition-search`) — 이름·제작자·묶음 이름 + 시트 속 캐릭터 이름(bake가 `tools/build-sheet-search.js`로 `docs/scripts/search-index.json` 생성) + 손으로 고른 키워드(manifest 시트의 `keywords` 배열, 공식은 `OFFICIAL_SHEETS`의 `keywords`) — 공식 3종·도감에 있는 홈브류 판(로마·반지의 제왕·점소이)의 키워드는 도감 `botc-wiki-ko` `common.js`의 `EDITIONS`·`HOMEBREW` `keywords`에도 같게 적혀 있다(도감 검색의 판 로고 칸) → **바꾸면 두 곳 함께**(2026-12-25) |
 | 시트 공유 | `assets/js/processes/setup/sheet-share.js` — 내장 시트면 `sheet-<키>.html?s=번호`, 아니면 `sheet.html?s=번호` |
 | 시트 링크 미리보기 | `tools/build-sheet-og.js` — bake가 `docs/sheet-<키>.html`(오픈그래프 제목 `{시트 이름} - 캐릭터 시트`)을 굽는다. 키: 공식 `tb`·`bmr`·`snv`(`select-edition.js`의 `OFFICIAL_SHEETS`와 **두 곳 함께**), 그 밖은 manifest 파일 이름 |
 | 시트 열기/공유 연결 | `assets/js/processes/setup/character-sheet.js` |
