@@ -1,6 +1,11 @@
 .info-token {
-    width: min(80%, 40rem);
+    // 참가자가 30~40cm 거리에서 보므로 폰에서는 화면 폭을 거의 다 쓴다.
+    width: min(94%, 40rem);
     text-align: center;
+
+    > .dialog__content {
+        width: 100%;
+    }
 
     > .dialog__content {
         // Darken the hex colour by making it semi-transparent and putting it
@@ -78,7 +83,7 @@
 
 .info-token__character {
     width: 100%;
-    max-width: 8em;
+    max-width: min(64vw, 45vh, 20rem);
     margin: 0.5em auto 0;
 }
 
@@ -125,7 +130,7 @@
 .info-token__character[data-count="3"],
 .info-token__character[data-count="4"],
 .info-token__character[data-count="5"] {
-    max-width: 22em;
+    max-width: 100%;
 
     .info-token__character-select {
         display: flex;
@@ -141,17 +146,14 @@
     width: 100%;
 }
 
-.info-token__character[data-count="2"] .info-token__plate {
-    width: 7em;
+.info-token__character[data-count="2"] .info-token__plate,
+.info-token__character[data-count="3"] .info-token__plate,
+.info-token__character[data-count="4"] .info-token__plate {
+    width: min(38vw, 30vh, 14rem);
 }
 
-.info-token__character[data-count="3"] .info-token__plate {
-    width: 6em;
-}
-
-.info-token__character[data-count="4"] .info-token__plate,
 .info-token__character[data-count="5"] .info-token__plate {
-    width: 5em;
+    width: min(26vw, 22vh, 11rem);
 }
 
 // 악마·하수인 정보: 참가자 이름만 크게 보여 준다. 비었을 때는 작은 안내만.
@@ -163,9 +165,16 @@
     @extend %no-btn;
     cursor: pointer;
     color: #fff;
-    font-size: clamp(1.2rem, 8vw, 2.4rem);
+    font-size: clamp(2.5rem, 16vw, 5rem);
+    line-height: 1.2;
     font-weight: 700;
     word-break: keep-all;
+    overflow-wrap: anywhere;
+
+    // 세 글자 이름 2명이 폰 한 줄에 들어가는 크기
+    &.is-many {
+        font-size: clamp(2rem, 12.5vw, 4.5rem);
+    }
 
     &.is-empty {
         font-size: 1rem;
@@ -174,6 +183,13 @@
         border: 1px dashed currentColor;
         padding: 0.3em 0.8em;
     }
+}
+
+.info-token__names-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.5em;
 }
 
 // 이름 버튼은 아래 [확인](파랑)과 헷갈리지 않게 초록(정보 토큰 "이 캐릭터가 당신을 선택했습니다"와 같은 색).

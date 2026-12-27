@@ -36,10 +36,10 @@
             "title": "예시",
             "blocks": [
                 {
-                    "example": "압달라는 {c:spartacusfallofrome}이며 낮에 스파르타쿠스라고 공개 주장합니다. 이야기꾼은 압달라 옆에 \"내가 스파르타쿠스다!\" 토큰을 놓습니다. {c:spartacusfallofrome}의 능력 조건이 충족되었으므로, 압달라는 마을 주민으로 위장될 수 있습니다."
+                    "example": "압달라는 {c:spartacusfallofrome}이며 낮에 {c:spartacusfallofrome}라고 공개 주장합니다. 이야기꾼은 압달라 옆에 \"내가 {c:spartacusfallofrome}다!\" 토큰을 놓습니다. {c:spartacusfallofrome}의 능력 조건이 충족되었으므로, 압달라는 마을 주민으로 위장될 수 있습니다."
                 },
                 {
-                    "example": "에빈은 {c:crassusfallofrome}이며 낮에 스파르타쿠스라고 공개 주장합니다. 이야기꾼은 에빈 옆에 토큰을 놓습니다. {c:crassusfallofrome}의 능력 조건이 충족되었으므로, 에빈이 오늘 낮이나 오늘 밤 사망하면 살아있는 악한 참가자 1명이 {c:crassusfallofrome}가 됩니다."
+                    "example": "에빈은 {c:crassusfallofrome}이며 낮에 {c:spartacusfallofrome}라고 공개 주장합니다. 이야기꾼은 에빈 옆에 토큰을 놓습니다. {c:crassusfallofrome}의 능력 조건이 충족되었으므로, 에빈이 오늘 낮이나 오늘 밤 사망하면 살아있는 악한 참가자 1명이 {c:crassusfallofrome}가 됩니다."
                 }
             ]
         },

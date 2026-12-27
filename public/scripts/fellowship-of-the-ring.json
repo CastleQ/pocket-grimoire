@@ -5,6 +5,22 @@
     "author": "CastleQ",
     "hideTitle": true,
     "isOfficial": false,
+    "infoTokens": [
+      {
+        "text": "현재 **운반자**는 이 참가자입니다:",
+        "nameSelect": true
+      },
+      {
+        "text": "현재 **운반자**의 캐릭터 유형은:",
+        "options": [
+          "주민",
+          "외지인",
+          "하수인",
+          "악마",
+          "여행자"
+        ]
+      }
+    ],
     "firstNight": [
       "dusk",
       "onering1",

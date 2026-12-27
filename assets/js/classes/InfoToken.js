@@ -305,13 +305,35 @@ export default class InfoToken {
      *
      * @param {Array.<String>} names
      *        보여 줄 이름.
+     * @param {String} label
+     *        비었을 때 안내에 쓸 말.
      */
-    setNames(names) {
+    setNames(names, label) {
 
-        const button = this.getNamesButton();
+        const button = empty(this.getNamesButton());
 
         button.classList.toggle("is-empty", !names.length);
-        button.textContent = names.length ? names.join(", ") : "+ 참가자 이름";
+        button.classList.toggle("is-many", names.length > 1);
+
+        if (!names.length) {
+            button.textContent = `+ ${label}`;
+            return;
+        }
+
+        // 한 줄에 2명까지만, 3명째부터는 아랫줄로 쌓는다.
+        for (let i = 0; i < names.length; i += 2) {
+
+            const row = document.createElement("span");
+
+            row.className = "info-token__names-row";
+            names.slice(i, i + 2).forEach((name) => {
+                const item = document.createElement("span");
+                item.textContent = name;
+                row.append(item);
+            });
+            button.append(row);
+
+        }
 
     }
 

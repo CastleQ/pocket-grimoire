@@ -38,13 +38,13 @@
             "title": "예시",
             "blocks": [
                 {
-                    "example": "미아({c:haruspexfallofrome}), 라클런({c:merchantfallofrome}), 더그({c:caesarfallofrome})가 모두 낮에 스파르타쿠스라고 공개 주장합니다. 그날 밤 나팔수는 2를 알게 됩니다. 셋 중 악한 참가자는 2명이기 때문입니다."
+                    "example": "미아({c:haruspexfallofrome}), 라클런({c:merchantfallofrome}), 더그({c:caesarfallofrome})가 모두 낮에 {c:spartacusfallofrome}라고 공개 주장합니다. 그날 밤 나팔수는 2를 알게 됩니다. 셋 중 악한 참가자는 2명이기 때문입니다."
                 },
                 {
-                    "example": "에이미({c:morticianfallofrome}), 마리아나({c:scholarfallofrome}), 압달라({c:badomenfallofrome})가 모두 스파르타쿠스라고 주장합니다. {c:badomenfallofrome}가 악한 성향으로 위장되었으므로, 나팔수는 1을 알게 됩니다."
+                    "example": "에이미({c:morticianfallofrome}), 마리아나({c:scholarfallofrome}), 압달라({c:badomenfallofrome})가 모두 {c:spartacusfallofrome}라고 주장합니다. {c:badomenfallofrome}가 악한 성향으로 위장되었으므로, 나팔수는 1을 알게 됩니다."
                 },
                 {
-                    "example": "나팔수는 사실 {c:badomenfallofrome}입니다. 에빈({c:hannibalfallofrome})과 사라({c:temptressfallofrome})가 모두 스파르타쿠스라고 주장합니다. 나팔수는 거짓 정보를 받으므로 0을 알게 됩니다."
+                    "example": "나팔수는 사실 {c:badomenfallofrome}입니다. 에빈({c:hannibalfallofrome})과 사라({c:temptressfallofrome})가 모두 {c:spartacusfallofrome}라고 주장합니다. 나팔수는 거짓 정보를 받으므로 0을 알게 됩니다."
                 }
             ]
         }

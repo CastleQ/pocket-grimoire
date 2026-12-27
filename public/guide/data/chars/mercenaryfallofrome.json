@@ -38,7 +38,7 @@
             "title": "예시",
             "blocks": [
                 {
-                    "example": "브리아나와 줄리언은 각각 선한 용병과 악한 용병입니다. 첫째 날, {c:physicianfallofrome} 미아와 {c:haruspexfallofrome} 라클런이 스파르타쿠스라고 공개 주장합니다. 그날 밤 브리아나는 {c:physicianfallofrome} 능력을, 줄리언은 {c:haruspexfallofrome} 능력을 얻습니다. 둘째 날, {c:winemakerfallofrome} 더그가 스파르타쿠스라고 주장하고, 그날 밤 두 용병 모두 {c:winemakerfallofrome} 능력을 얻습니다. 셋째 날, 줄리언이 지명되어 투표로 추방되고, 브리아나도 동시에 추방됩니다."
+                    "example": "브리아나와 줄리언은 각각 선한 용병과 악한 용병입니다. 첫째 날, {c:physicianfallofrome} 미아와 {c:haruspexfallofrome} 라클런이 {c:spartacusfallofrome}라고 공개 주장합니다. 그날 밤 브리아나는 {c:physicianfallofrome} 능력을, 줄리언은 {c:haruspexfallofrome} 능력을 얻습니다. 둘째 날, {c:winemakerfallofrome} 더그가 {c:spartacusfallofrome}라고 주장하고, 그날 밤 두 용병 모두 {c:winemakerfallofrome} 능력을 얻습니다. 셋째 날, 줄리언이 지명되어 투표로 추방되고, 브리아나도 동시에 추방됩니다."
                 }
             ]
         },

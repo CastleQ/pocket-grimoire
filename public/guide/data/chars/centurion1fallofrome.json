@@ -42,10 +42,10 @@
                     "example": "백인대장이 압달라({c:haruspexfallofrome})를 지명하고, 압달라는 처형대에 올라 처형됩니다. 게임이 끝나고 선한 팀이 승리합니다."
                 },
                 {
-                    "example": "백인대장이 에빈({c:merchantfallofrome})을 지명하고, 에빈이 처형됩니다. 그날 낮이 끝나기 전에 백인대장이 스파르타쿠스라고 공개 주장해 취한 상태가 됩니다. 게임은 계속됩니다. 그날 밤 악마가 백인대장을 노리고, 백인대장은 취해 있으므로 사망합니다."
+                    "example": "백인대장이 에빈({c:merchantfallofrome})을 지명하고, 에빈이 처형됩니다. 그날 낮이 끝나기 전에 백인대장이 {c:spartacusfallofrome}라고 공개 주장해 취한 상태가 됩니다. 게임은 계속됩니다. 그날 밤 악마가 백인대장을 노리고, 백인대장은 취해 있으므로 사망합니다."
                 },
                 {
-                    "example": "마리아나(백인대장)는 스파르타쿠스라고 주장하지 않고 줄리언({c:augurfallofrome})을 지명합니다. 줄리언이 처형되어 사망하지만, 게임은 계속됩니다. 마리아나가 {c:augurfallofrome}을 지명한 순간 {c:badomenfallofrome}가 되었기 때문입니다."
+                    "example": "마리아나(백인대장)는 {c:spartacusfallofrome}라고 주장하지 않고 줄리언({c:augurfallofrome})을 지명합니다. 줄리언이 처형되어 사망하지만, 게임은 계속됩니다. 마리아나가 {c:augurfallofrome}을 지명한 순간 {c:badomenfallofrome}가 되었기 때문입니다."
                 }
             ]
         }

@@ -45,7 +45,7 @@
                     "example": "압달라는 자신을 {c:sculptorfallofrome}라고 믿는 {c:badomenfallofrome}이고, 마리아나는 {c:morticianfallofrome}입니다. 의사가 밤에 두 사람을 모두 보호합니다. 같은 날 밤 {c:caesarfallofrome}가 마리아나를 노리고, 마리아나는 사망합니다. 의사는 이를 알게 되어 {c:caesarfallofrome} 토큰을 봅니다. 압달라도 깨어나 정보를 얻는데, {c:badomenfallofrome}이지만 의사가 선택했으므로 반드시 참인 정보를 얻습니다."
                 },
                 {
-                    "example": "첫째 날, {c:badomenfallofrome} 1명과 {c:trumpeterfallofrome} 에빈을 포함한 선한 참가자 5명이 스파르타쿠스라고 주장합니다. 같은 날 {c:glykon1fallofrome}이 에빈을 지명합니다. 그날 밤 의사가 에빈을 보호하고, 에빈은 깨어나 스파르타쿠스라고 공개 주장한 악한 참가자 수로 \"2\"를 알게 됩니다. 의사의 보호를 받아도 에빈에게 걸린 위장 효과와 {c:badomenfallofrome}의 위장 가능성은 그대로 적용됩니다."
+                    "example": "첫째 날, {c:badomenfallofrome} 1명과 {c:trumpeterfallofrome} 에빈을 포함한 선한 참가자 5명이 {c:spartacusfallofrome}라고 주장합니다. 같은 날 {c:glykon1fallofrome}이 에빈을 지명합니다. 그날 밤 의사가 에빈을 보호하고, 에빈은 깨어나 {c:spartacusfallofrome}라고 공개 주장한 악한 참가자 수로 \"2\"를 알게 됩니다. 의사의 보호를 받아도 에빈에게 걸린 위장 효과와 {c:badomenfallofrome}의 위장 가능성은 그대로 적용됩니다."
                 }
             ]
         }

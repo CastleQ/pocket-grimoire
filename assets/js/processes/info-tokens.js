@@ -242,6 +242,7 @@ function wireCharacterSelect(token, initialId = "", max = PLATE_MAX, notInPlay =
 // 악마·하수인 정보 토큰: 마도서 토큰에 적힌 참가자 이름을 골라 이름만 보여 준다.
 const namesDialog = Dialog.create(lookupOne("#info-token-names-dialog"));
 const namesList = lookupOne("#info-token-names-list");
+const namesTitle = lookupOne(".dialog__title", lookupOne("#info-token-names-dialog"));
 let activeNames = null;
 
 function padNames() {
@@ -277,27 +278,42 @@ namesList.addEventListener("click", ({ target }) => {
 
     const button = target.closest("[data-name]");
 
-    if (button) {
-        button.classList.toggle("is-picked");
+    if (!button) {
+        return;
     }
+
+    if (activeNames && activeNames.single) {
+        namesList.querySelectorAll(".is-picked").forEach((picked) => {
+            if (picked !== button) {
+                picked.classList.remove("is-picked");
+            }
+        });
+    }
+
+    button.classList.toggle("is-picked");
 
 });
 
-function wireNameSelect(token) {
+// options: 마도서의 참가자 이름 대신 보여 줄 정해진 보기(예: 캐릭터 유형).
+// single: 하나만 고를 수 있게 한다.
+function wireNameSelect(token, { options = null, single = false } = {}) {
+
+    const label = options ? "선택" : "참가자 이름";
 
     let names = [];
     const reset = () => {
         names = [];
-        token.setNames(names);
+        token.setNames(names, label);
     };
 
     reset();
     plateResets.add(reset);
+    token.forgetPlates = () => plateResets.delete(reset);
 
     token.getNamesButton().addEventListener("click", () => {
 
         // 마도서에서 이름이 바뀌었을 수 있으므로, 지금 없는 이름도 고른 상태로 남겨 둔다.
-        const choices = Array.from(new Set([...padNames(), ...names]));
+        const choices = options || Array.from(new Set([...padNames(), ...names]));
 
         namesList.innerHTML = "";
         choices.forEach((name) => {
@@ -316,10 +332,12 @@ function wireNameSelect(token) {
         });
 
         lookupOne("#info-token-names-empty").hidden = choices.length > 0;
+        namesTitle.textContent = options ? "선택" : "참가자 선택";
         activeNames = {
+            single,
             confirm(picked) {
                 names = picked;
-                token.setNames(names);
+                token.setNames(names, label);
             }
         };
         namesDialog.show();
@@ -358,6 +376,8 @@ JSON.parse(buttonHolder.dataset.infoTokens).forEach((data) => {
 //     "characterSelect": true, "suffix": "캐릭터 아래 문구" }
 // character 를 적으면 그 캐릭터 토큰을 처음부터 보여준다(눌러서 바꿀 수 있음).
 // characterSelect 만 적으면 빈 토큰에서 시작한다.
+//   { "text": "문구", "nameSelect": true }          마도서의 참가자 이름 중 하나를 고른다.
+//   { "text": "문구", "options": ["주민", "외지인"] }  적어 둔 보기 중 하나를 고른다.
 // 시트를 고를 때마다 새로 만들고, 다른 시트로 바꾸면 지운다. 시트 정보(meta)는
 // 새로고침해도 다시 전달되므로 따로 저장하지 않는다. 수정·삭제 버튼은 없다.
 const SHEET_TOKEN_LIMIT = 20;
@@ -412,6 +432,12 @@ function makeSheetTokens(meta, characters) {
             character.getId() === characterId
         ));
         const hasSlot = Boolean(preset || item.characterSelect);
+        const options = (
+            Array.isArray(item.options)
+            ? item.options.slice(0, SHEET_TOKEN_LIMIT).map(cleanText).filter(Boolean)
+            : []
+        );
+        const hasNames = !hasSlot && Boolean(item.nameSelect || options.length);
         // 시트 파일은 남이 만든 것일 수 있으므로 HTML 은 글자로 바꾸고 굵게만 허용한다.
         const markup = escapeHtml(text).replace(
             /\*\*([^*]*)\*\*/g,
@@ -424,6 +450,7 @@ function makeSheetTokens(meta, characters) {
             holder: "sheet",
             characterSelect: hasSlot,
             characterSelectSuffix: suffix,
+            nameSelect: hasNames,
             label: (
                 hasSlot && suffix
                 ? plain + " … " + suffix
@@ -435,6 +462,13 @@ function makeSheetTokens(meta, characters) {
 
         if (hasSlot) {
             wireCharacterSelect(token, preset ? preset.getId() : "");
+        }
+
+        if (hasNames) {
+            wireNameSelect(token, {
+                options: options.length ? options : null,
+                single: true
+            });
         }
 
         sheetTokens.push(token);
