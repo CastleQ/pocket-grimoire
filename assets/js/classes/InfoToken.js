@@ -335,6 +335,12 @@ export default class InfoToken {
 
         }
 
+        // 긴 이름이 있어도 2명이 한 줄에 들어가도록, 가장 긴 줄의 글자 수로 글자 크기를 정한다.
+        button.style.setProperty("--row-chars", Math.max(
+            6,
+            ...Array.from(button.children, (row) => row.textContent.length)
+        ));
+
     }
 
     /**

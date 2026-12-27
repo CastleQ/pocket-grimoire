@@ -171,9 +171,10 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
 
-    // 세 글자 이름 2명이 폰 한 줄에 들어가는 크기
+    // 가장 긴 줄(--row-chars 글자 + 사이 간격)이 창 폭에 딱 들어가는 크기
     &.is-many {
-        font-size: clamp(2rem, 12.5vw, 4.5rem);
+        font-size: min(4.5rem, calc(min(36rem, 94vw - 3.5rem) / (var(--row-chars, 6) + 0.5)));
+        white-space: nowrap;
     }
 
     &.is-empty {
@@ -187,7 +188,6 @@
 
 .info-token__names-row {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
     column-gap: 0.5em;
 }
