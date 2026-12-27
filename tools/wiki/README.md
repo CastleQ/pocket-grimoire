@@ -64,6 +64,7 @@ Bluffing → 블러핑 / Claim → 주장하다 / Tips & Tricks → 팁과 요�
 - `chars/<id>.json`에 `"homebrew": "<public/scripts 시트 파일>"`, `"edition": "<홈브류 판 id>"`를 적는다. id는 시트 id 그대로(`pippin1`). `source`·`artist`·`podcast`는 없다.
 - 이름·유형·능력·플레이버는 **시트 JSON이 정본**이다. `build-guide-data.js`가 시트에서 읽어 `roles.json`에 넣고 `"homebrew": 판 id`를 붙인다. 시트 문구를 고치면 다시 굽기만 하면 된다.
 - 아이콘은 `public/img/official/<id>_0.webp`(400px)로 둔다. 위키·도감이 이 경로만 읽는다.
+- 예시를 포함한 본문의 다른 캐릭터 이름은 그냥 글자로 쓰지 말고 `{c:id}`로 쓴다(2026-12-27에 빠진 54곳을 채움). 그 문서 주인공 이름은 어차피 링크가 안 걸린다.
 - 영어 원문 점검은 건너뛴다. `{c:id}`는 숫자가 든 id도 된다.
 - 판 소개(줄거리·게임 방식)는 `pages/<판 id>.json`에 `"homebrew": "<시트 파일>"`을 넣는다(영어 원문 점검 제외, 도감에서 TPI 출처 문구 안 붙음). 판 페이지는 `p` 블록과 그림 블록(`img`: PG+ 기준 상대 경로, `alt`·`width`·`height`)만 그린다.
 - 시트에 플레이버가 없으면 문서에 안 나온다 → 필요하면 시트 JSON에 `flavor`를 넣는다(수정본 덮어쓰기 때 대조 규칙 §5). 두 번째 사례: 「로마의 몰락」(`fallofrome`, 32개, 제작자 연감 md를 변환).
