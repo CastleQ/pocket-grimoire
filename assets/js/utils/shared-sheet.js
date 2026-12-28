@@ -25,7 +25,7 @@ export function getSharedSheetFile(payload, key) {
 
 /**
  * 최신 자료로 바꾼 시트를 돌려준다. 공식 캐릭터는 official(characters.json)로,
- * 나머지와 _meta 는 json(내장 시트)으로 바꾼다. 캐릭터 구성이 다르면 json 은 쓰지 않는다.
+ * 나머지와 _meta 는 json(내장 시트)으로 바꾼다.
  */
 export function applyFreshSheet(payload, official, json) {
 
@@ -35,22 +35,31 @@ export function applyFreshSheet(payload, official, json) {
         .map((item) => (typeof item === "string" ? { id: item } : item));
     const meta = entries.find(({ id }) => id === "_meta");
     const fresh = toMap(entries.filter((item) => item !== meta));
-    const isSame = Boolean(meta)
-        && fresh.size === saved.size
-        && [...fresh.keys()].every((id) => saved.has(id));
+    // 캐릭터를 넣고 빼거나 id 를 바꿔도 따라간다. 단, sheet 칸이 없는 옛 링크는 이름만 같은
+    // 직접 올린 시트일 수 있어 구성까지 같을 때만 바꾼다.
+    const isSame = fresh.size === saved.size && [...fresh.keys()].every((id) => saved.has(id));
+    // 공식 자료를 못 받아 채울 수 없는 새 캐릭터가 있으면 반쪽 시트 대신 저장본을 쓴다.
+    const isComplete = [...fresh].every(([id, item]) => officials.has(id) || item.ability || saved.has(id));
+    const useFresh = Boolean(meta) && isComplete && (typeof payload.sheet === "string" || isSame);
 
-    // 최신본에 능력 글이 있으면 최신본을, 없으면(공식 자료를 못 받은 공식 캐릭터) 저장본을 쓴다.
-    // 그림이 없는 캐릭터는 앱이 넣어 둔 유형 기본 그림을 그대로 쓴다.
-    const freshen = (id, item) => (
-        item.ability
-        ? { ...item, image: item.image?.length ? item.image : saved.get(id).image }
-        : saved.get(id)
-    );
-    const characters = [...(isSame ? fresh : saved)].map(([id, item]) => (
-        officials.get(id) || (isSame ? freshen(id, item) : item)
+    const freshen = (id, item) => {
+
+        if (!item.ability) {
+            return saved.get(id);
+        }
+
+        // 그림이 없는 캐릭터는 유형 기본 그림을 쓴다(select-edition.js 의 normaliseHomebrew 와 같음).
+        return {
+            ...item,
+            image: item.image?.length ? item.image : __webpack_public_path__ + `img/icons/${item.team}.webp`
+        };
+
+    };
+    const characters = [...(useFresh ? fresh : saved)].map(([id, item]) => (
+        officials.get(id) || (useFresh ? freshen(id, item) : item)
     ));
 
-    return isSame
+    return useFresh
         ? { ...payload, name: meta.name, meta, characters }
         : { ...payload, characters };
 
@@ -82,7 +91,7 @@ export function refreshSharedSheet(payload, key) {
 
                 // 공식 3종은 시트 파일이 따로 없다.
                 return (sheet && !isOfficialOnly ? getJSON("scripts/" + sheet) : Promise.resolve(null))
-                    .then((json) => applyFreshSheet({ ...payload, sheet }, official, json));
+                    .then((json) => ({ ...applyFreshSheet(payload, official, json), sheet }));
 
             });
 
