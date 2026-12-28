@@ -3,16 +3,16 @@
     "js/main": {
       "js": [
         "/pocket-grimoire/build/runtime.e726366c.js",
-        "/pocket-grimoire/build/183.b9932a9c.js",
-        "/pocket-grimoire/build/js/main.adf0bab7.js"
+        "/pocket-grimoire/build/148.ec51ca4c.js",
+        "/pocket-grimoire/build/js/main.67d00685.js"
       ]
     },
     "js/sheet": {
       "js": [
         "/pocket-grimoire/build/runtime.e726366c.js",
         "/pocket-grimoire/build/120.eaf362f0.js",
-        "/pocket-grimoire/build/183.b9932a9c.js",
-        "/pocket-grimoire/build/js/sheet.2c4df349.js"
+        "/pocket-grimoire/build/148.ec51ca4c.js",
+        "/pocket-grimoire/build/js/sheet.a64c5433.js"
       ]
     },
     "js/dialog": {
@@ -48,10 +48,10 @@
   },
   "integrity": {
     "/pocket-grimoire/build/runtime.e726366c.js": "sha384-1TdFeONLMSMUaWqE/uMQSJsRTpney02jWZxTBObDmoBrJ6/c4AuxqD9HnHDqXfrL",
-    "/pocket-grimoire/build/183.b9932a9c.js": "sha384-zUB8RikuKWqQ84O2j0ysZJ9Yaacf5CwTxdLlqUG2Sgp89guMLAYHLBjymfXnmtSg",
-    "/pocket-grimoire/build/js/main.adf0bab7.js": "sha384-cXab8TRGCpwSNL3UfxQxisFMtDEvYl/cEitval+NCO70gp4v8+k9K+ADO81NsK5z",
+    "/pocket-grimoire/build/148.ec51ca4c.js": "sha384-jOQhWEHMvHBBCb83vCJmhoEqxTBOUmSeImxGmPWxtcmT+febTZBXJ7GqYgbMpT6o",
+    "/pocket-grimoire/build/js/main.67d00685.js": "sha384-YFCeJ/WX4/YO4QQCnBC5mTp73QUq9h4Vbtv6x1KtTaUF8a9szgWHIgvd7wLdfH0x",
     "/pocket-grimoire/build/120.eaf362f0.js": "sha384-M81qz06UsWtoPsT4LLHvK+ocOFQ+T8peQT7A6Dt/WKojKbtrpeIVbbVQwZy+8nC8",
-    "/pocket-grimoire/build/js/sheet.2c4df349.js": "sha384-cYaUKCPAx8Lx95ncqdmBdMhcLvggLAZgN31LI3O7BZhBawssZG5ivyOVxLupdsNo",
+    "/pocket-grimoire/build/js/sheet.a64c5433.js": "sha384-LuEge/jxkdqe0BfbPuSBMEJ/zuATa9xJ3wh3wGI6pRCUuePtIZWnlAS3BN82v2wk",
     "/pocket-grimoire/build/js/dialog.6ab8707a.js": "sha384-hzLraqI7tLGK6dsjy+ccm5r0HHTmBqxzpsHPr8LQyoQ2wmfJO/U80jUNyMduxFKq",
     "/pocket-grimoire/build/css/main.52886357.css": "sha384-/3rQGlcfgjWyCHWmfuORS+hvjZ4+EKqymh/dzSLtyKKAz9Zf0H1a+vfeEQuDhDVu",
     "/pocket-grimoire/build/css/sheet.8c36b45e.css": "sha384-xhkiVHroZw4N33mdAaWO9n2keaam9u7e1wi4OtSg27b10fmGWWTORjC7adlu0cGe",
