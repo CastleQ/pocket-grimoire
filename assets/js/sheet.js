@@ -15,6 +15,7 @@
 import html2canvas from "html2canvas";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./processes/setup/supabase-config.js";
 import roleImages from "../data/role-images.json";
+import { refreshSharedSheet } from "./utils/shared-sheet.js";
 import { appendRichText, appendReminderText } from "./utils/rich-text.js";
 import {
     isInAppBrowser,
@@ -1459,7 +1460,9 @@ function boot() {
             return;
         }
 
-        render(sanitizePayload(payload));
+        const [, key = ""] = window.location.pathname.match(/\/sheet-([a-z0-9-]+)\.html$/) || [];
+
+        return refreshSharedSheet(payload, key).then((fresh) => render(sanitizePayload(fresh)));
 
     }).catch((error) => {
 

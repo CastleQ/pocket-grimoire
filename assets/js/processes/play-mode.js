@@ -15,8 +15,10 @@ import {
     markPlaySetupDone
 } from "../utils/play-mode.js";
 import {
-    fetchSharedSheet
+    fetchSharedSheet,
+    findSheetKey
 } from "./setup/sheet-share.js";
+import { refreshSharedSheet } from "../utils/shared-sheet.js";
 import {
     storeSheetPayload
 } from "./setup/character-sheet.js";
@@ -257,6 +259,10 @@ if (IS_PLAY_MODE && PLAY_IS_NEW) {
             throw new Error("링크가 만료되었거나 올바르지 않습니다.");
         }
 
+        return refreshSharedSheet(payload, findSheetKey(payload.name));
+
+    }).then((payload) => {
+
         // 공식 캐릭터는 앱의 정발 데이터를, 그 밖(홈브류)은 링크의 데이터를 쓴다
         // (select-edition.js 의 홈브류 시트 처리와 같은 방식).
         const characters = payload.characters
@@ -273,7 +279,8 @@ if (IS_PLAY_MODE && PLAY_IS_NEW) {
             name: String(payload.name || ""),
             characters,
             game: null,
-            meta: payload.meta || null
+            meta: payload.meta || null,
+            sheet: payload.sheet
         });
 
         placeSeats(tokenStore);

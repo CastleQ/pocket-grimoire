@@ -22,7 +22,7 @@ let closeTimer = 0;
  * 내장 시트면 링크 미리보기용 고정 페이지 키(tb·bmr·snv 또는 manifest 파일 이름)를 찾는다.
  * 페이지는 bake 때 tools/build-sheet-og.js 가 굽는다. 못 찾거나 실패하면 빈 문자열.
  */
-function findSheetKey(name) {
+export function findSheetKey(name) {
 
     const official = OFFICIAL_SHEETS.find((sheet) => sheet.name === name);
 

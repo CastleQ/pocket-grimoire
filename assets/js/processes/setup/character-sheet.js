@@ -33,6 +33,8 @@ export function buildSheetPayload() {
     return {
         name: current.name,
         meta: current.meta,
+        // 내장 시트 파일 이름("" = 직접 올린 시트). 링크를 열 때 최신 시트를 찾는 데 쓴다(utils/shared-sheet.js).
+        sheet: current.sheet,
         characters: current.characters,
         includeTravellers: lookupOneCached("#include-travellers").checked,
         includeFabled: lookupOneCached("#include-fabled").checked
@@ -45,6 +47,7 @@ gameObserver.on("characters-selected", ({ detail }) => {
     current = {
         name: detail.name || "",
         meta: detail.meta || null,
+        sheet: detail.sheet,
         characters: detail.characters.map((character) => character.getAllData())
     };
 

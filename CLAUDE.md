@@ -80,7 +80,7 @@ webpack 폴리필이 꺼져 있어 `regeneratorRuntime is not defined`로 즉사
 **③ 데이터를 바꾸면 VERSION을 올려라**
 `assets/js/constants/version.js`. 안 올리면 기존 사용자는 `Store.lookup`의 옛 데이터를 계속 쓴다.
 단, `public/scripts/`의 시트 JSON은 매번 새로 받아오므로 VERSION 인상 대상이 아니다.
-단, 고른 시트의 문구는 이용자 브라우저에 통째로 저장된다 → 다시 열 때 `store.js`가 최신 시트로 바꾼다(2026-12-25, 파일 지도 "내장 시트 자동 갱신"). **이미 만든 공유 링크와 열려 있는 시트 탭은 만든 때 문구 그대로다.** "앱과 시트 문구가 다르다"는 문의는 `git log -- public/scripts/<시트>.json`으로 문구가 바뀐 날부터 본다.
+단, 고른 시트의 문구는 이용자 브라우저에 통째로 저장된다 → 다시 열 때 `store.js`가 최신 시트로 바꾼다(2026-12-25, 파일 지도 "내장 시트 자동 갱신"). **이미 만든 공유 링크도 열 때 최신 시트로 바뀐다**(2026-12-28, §5 첫 항목). 이미 열려 있는 시트 탭만 새로고침 전까지 옛 문구다. "앱과 시트 문구가 다르다"는 문의는 `git log -- public/scripts/<시트>.json`으로 문구가 바뀐 날부터 본다.
 
 **④ html2canvas는 외부 사이트 이미지를 촬영하지 못한다**
 `script.bloodontheclocktower.com`, `botc.app`은 CORS 헤더가 없어 저장 시 아이콘이 사라진다. `bloodstar.xyz`·`imgur`·`picui.cn`은 허용. 저장소 내장 아이콘은 항상 안전.
@@ -135,6 +135,7 @@ DB 재구축 후 캐릭터 / 진크스 / 시나리오 수를 반드시 확인한
 
 ## 5. 시트 데이터 규칙
 
+- **시트를 고치면 이미 퍼진 공유 링크도 언제나 함께 새 내용으로 바뀌어야 한다(CastleQ 2026-12-28, 영구 지침).** 링크를 열 때 `assets/js/utils/shared-sheet.js`가 배포본의 최신 시트로 자동으로 바꾼다 → 시트는 반드시 `public/scripts/`(공식 캐릭터는 `assets/data/`) 원본을 고쳐 배포하고, 이 자동 갱신을 빼거나 우회하지 않는다. 시트 작업의 완료 확인에는 **옛 공유 링크가 새 내용으로 열리는지**도 넣는다. 자동으로 안 바뀌는 경우: ① 캐릭터를 넣고 빼거나 id를 바꿈(구성이 다르면 저장본 그대로) ② 시트 파일 이름을 바꾸거나 시트를 뺌 → **고치기 전에 CastleQ에게 알리고** 옛 링크를 어떻게 할지 묻는다. 직접 올린 시트의 링크는 최신본이 없어 대상이 아니다.
 - 내장 시트는 `public/scripts/*.json`, 목록은 `public/scripts/manifest.json`.
 - **manifest의 `name`과 시트 파일 안 `_meta.name`은 글자 하나까지 같아야 한다.** 이모지도 포함해서 동일하게 적는다. 이 이름이 플레이 기록 집계의 키라, 한쪽만 바꾸면 기록이 둘로 쪼개진다.
 - manifest 그룹 분류
@@ -215,6 +216,7 @@ DB 재구축 후 캐릭터 / 진크스 / 시나리오 수를 반드시 확인한
 | 시트 선택·`_meta` 처리 | `assets/js/processes/setup/select-edition.js` |
 | 내장 시트 자동 갱신 | `assets/js/utils/saved-sheet.js`(바꿔도 되는지 판단) + `processes/store.js`(받아서 바꿈). 저장 칸 `characters.sheet` = 내장 시트 파일 이름, 빈 문자열이면 직접 올린 시트·공식 3종이라 안 바꿈. 놓인 캐릭터가 새 시트에 없거나 알림 토큰 개수가 달라지거나 3초 안에 못 받으면 저장본 그대로. 고치면 `node tools/check-saved-sheet.js` |
 | 시나리오 선택 검색 | `select-edition.js`(`#edition-search`) — 이름·제작자·묶음 이름 + 시트 속 캐릭터 이름(bake가 `tools/build-sheet-search.js`로 `docs/scripts/search-index.json` 생성) + 손으로 고른 키워드(manifest 시트의 `keywords` 배열, 공식은 `OFFICIAL_SHEETS`의 `keywords`) — 공식 3종·도감에 있는 홈브류 판(로마·반지의 제왕·점소이)의 키워드는 도감 `botc-wiki-ko` `common.js`의 `EDITIONS`·`HOMEBREW` `keywords`에도 같게 적혀 있다(도감 검색의 판 로고 칸) → **바꾸면 두 곳 함께**(2026-12-25) |
+| 공유 링크 자동 갱신 | `assets/js/utils/shared-sheet.js` — 시트 화면(`sheet.js`)과 참가자용 마도서(`processes/play-mode.js`)가 함께 쓴다. 링크 내용의 `sheet` 칸 = 내장 시트 파일 이름(`""`이면 직접 올린 시트), 칸이 없는 옛 링크는 주소 `sheet-<키>.html`이나 시트 이름으로 찾는다. 3초 안에 못 받으면 저장본 그대로. 고치면 `node tools/check-shared-sheet.js` |
 | 시트 공유 | `assets/js/processes/setup/sheet-share.js` — 내장 시트면 `sheet-<키>.html?s=번호`, 아니면 `sheet.html?s=번호` |
 | 시트 링크 미리보기 | `tools/build-sheet-og.js` — bake가 `docs/sheet-<키>.html`(오픈그래프 제목 `{시트 이름} - 캐릭터 시트`)을 굽는다. 키: 공식 `tb`·`bmr`·`snv`(`select-edition.js`의 `OFFICIAL_SHEETS`와 **두 곳 함께**), 그 밖은 manifest 파일 이름 |
 | 시트 열기/공유 연결 | `assets/js/processes/setup/character-sheet.js` |
